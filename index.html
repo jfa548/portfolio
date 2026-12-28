@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>John Francis, AI-native designer</title>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G3VJZ34CSN"></script>
   <script>
@@ -9,912 +12,364 @@
     gtag('js', new Date());
     gtag('config', 'G-G3VJZ34CSN');
   </script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>John Francis — Senior Brand Designer</title>
-  <meta name="description" content="Senior Brand Designer with 10 years across B2B SaaS and enterprise tech — Narvar, Microsoft, Thoughtworks, Cisco and now Ascendion. Brand identity, campaign systems, and digital experiences." />
+  <!-- /Google tag -->
+  <meta name="description" content="John Francis is an AI-native designer in Bengaluru with 10+ years in brand, web and campaign design for tech companies." />
   <link rel="canonical" href="https://jfa.design/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta property="og:title" content="John Francis — Senior Brand Designer" />
-  <meta property="og:description" content="10 years designing brand identities, campaign systems and digital experiences for tech companies — Narvar, Microsoft, Thoughtworks, Cisco, Ascendion." />
+  <meta property="og:title" content="John Francis, AI-native designer" />
+  <meta property="og:description" content="Brand, web and campaign design for tech companies. 10+ years." />
   <meta property="og:image" content="https://jfa.design/images/og.jpg" />
   <meta property="og:url" content="https://jfa.design/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="John Francis — Senior Brand Designer" />
-  <meta name="twitter:description" content="Brand identity, campaign systems and digital experiences for tech companies." />
-  <meta name="twitter:image" content="https://jfa.design/images/og.jpg" />
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/insights/script.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="fonts/rethink-sans.woff2" as="font" type="font/woff2" crossorigin />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #ffffff;
-      --bg-2: #f5f4f2;
-      --bg-3: #eeede9;
-      --text: #111110;
-      --text-2: #6b6a66;
-      --text-3: #757470;
-      --border: rgba(0,0,0,0.1);
-      --border-2: rgba(0,0,0,0.18);
-      --radius: 12px;
-      --radius-sm: 8px;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #111110;
-        --bg-2: #1a1a18;
-        --bg-3: #232320;
-        --text: #f0efe9;
-        --text-2: #8f8e89;
-        --text-3: #8b8a85;
-        --border: rgba(255,255,255,0.1);
-        --border-2: rgba(255,255,255,0.18);
-      }
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 16px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ── NAV ── */
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.4rem 2.5rem;
-      border-bottom: 0.5px solid var(--border);
-      position: sticky;
-      top: 0;
-      background: var(--bg);
-      z-index: 50;
-      backdrop-filter: blur(12px);
-    }
-
-    @media (max-width: 520px) {
-      nav {
-        padding: 1.2rem 1.5rem;
-        flex-wrap: wrap;
-        gap: 0.75rem;
-      }
-      .nav-links {
-        gap: 1.2rem !important;
-        order: 3;
-        width: 100%;
-        justify-content: flex-start;
-      }
-      .nav-links a {
-        font-size: 12px !important;
-      }
-    }
-
-    .logo {
-      font-family: 'DM Serif Display', serif;
-      font-size: 19px;
-      letter-spacing: -0.4px;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .logo em {
-      font-style: italic;
-      color: var(--text-2);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 13px;
-      color: var(--text-2);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--text); }
-
-    /* ── HERO ── */
-    .hero {
-      padding: 4.5rem 2.5rem 3.5rem;
-      max-width: 1240px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    @media (min-width: 920px) {
-      .hero { grid-template-columns: 1.02fr 0.98fr; gap: 3.5rem; }
-    }
-
-    .hero-text { max-width: 540px; }
-
-    .hero-visual {
-      position: relative;
-      height: 430px;
-      display: none;
-    }
-
-    @media (min-width: 920px) { .hero-visual { display: block; } }
-
-    .hv {
-      position: absolute;
-      width: 320px;
-      height: 240px;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 12px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.22);
-      border: 0.5px solid var(--border-2);
-      will-change: transform;
-    }
-
-    .hv1 { top: 14px;  left: 0;     rotate: -5deg; z-index: 1; animation: floaty 8s ease-in-out infinite; }
-    .hv2 { top: 104px; left: 150px; rotate: 2deg;  z-index: 3; animation: floaty 8s ease-in-out 0.9s infinite; }
-    .hv3 { top: 188px; left: 56px;  rotate: 7deg;  z-index: 2; animation: floaty 8s ease-in-out 1.8s infinite; }
-
-    @keyframes floaty {
-      0%, 100% { translate: 0 0; }
-      50% { translate: 0 -12px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hv { animation: none !important; }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-
-    /* ── Scroll reveal (progressive, JS-gated) ──────────────────
-       Content is visible by default. The "hidden" state applies ONLY
-       after JS adds .reveal-on to <html>, so if JS never runs or the
-       user prefers reduced motion, everything renders normally. */
-    html.reveal-on .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity .7s cubic-bezier(.22,.61,.36,1),
-                  transform .7s cubic-bezier(.22,.61,.36,1);
-    }
-    html.reveal-on .reveal.is-visible { opacity: 1; transform: none; }
-
-    /* gentle column stagger across the work grid */
-    html.reveal-on .grid .card:nth-child(3n+2) { transition-delay: .06s; }
-    html.reveal-on .grid .card:nth-child(3n)   { transition-delay: .12s; }
-
-    @media (prefers-reduced-motion: reduce) {
-      html.reveal-on .reveal {
-        opacity: 1 !important; transform: none !important; transition: none !important;
-      }
-    }
-
-    .card, .card-img, .card-overlay { will-change: auto; }
-
-    /* ── Hover micro-interactions ─────────────────────────────── */
-    .card { transition: box-shadow .3s ease, transform .3s cubic-bezier(.22,.61,.36,1); }
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: inset 0 0 0 .5px var(--border-2), 0 18px 42px rgba(0,0,0,.13);
-    }
-    .btn-primary, .btn-ghost {
-      transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease, opacity .2s ease;
-    }
-    .btn-primary:hover, .btn-ghost:hover { transform: translateY(-2px); }
-    .contact-btn { transition: opacity .2s ease, transform .2s ease; }
-    .contact-btn:hover { transform: translateY(-2px); }
-
-    .hero-eyebrow {
-      font-size: 11px;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--text-3);
-      margin-bottom: 1.25rem;
-    }
-
-    .hero h1 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(42px, 6vw, 64px);
-      line-height: 1.08;
-      letter-spacing: -2px;
-      font-weight: 400;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero h1 em {
-      font-style: italic;
-      color: var(--text-2);
-    }
-
-    .hero p {
-      font-size: 15px;
-      color: var(--text-2);
-      max-width: 460px;
-      line-height: 1.75;
-    }
-
-    /* ── SECTION HEADER ── */
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 2.5rem 1.5rem;
-      border-bottom: 0.5px solid var(--border);
-      margin-bottom: 0;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .section-label {
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--text-2);
-      font-weight: 500;
-    }
-
-    .filters {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 12px;
-      padding: 5px 16px;
-      border-radius: 999px;
-      border: 0.5px solid var(--border-2);
-      background: transparent;
-      color: var(--text-2);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--text);
-      color: var(--bg);
-      border-color: var(--text);
-    }
-
-    /* ── GRID ── */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5px;
-      background: var(--border);
-    }
-
-    @media (max-width: 900px) {
-      .grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 560px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    /* ── CARD ── */
-    .card {
-      position: relative;
-      overflow: hidden;
-      aspect-ratio: 4 / 3;
-      cursor: pointer;
-      background: var(--bg-3);
-    }
-
-    .card-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    }
-
-    .card:hover .card-img {
-      transform: scale(1.05);
-    }
-
-    .card-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(8,8,8,0.88) 0%, transparent 55%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 1.5rem 1.75rem;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .card:hover .card-overlay { opacity: 1; }
-
-    /* Make card info visible on touch devices and small screens */
-    @media (hover: none) and (pointer: coarse), (max-width: 768px) {
-      .card-overlay {
-        opacity: 1;
-      }
-    }
-
-    .card-num {
-      position: absolute;
-      top: 1.1rem;
-      left: 1.4rem;
-      font-size: 11px;
-      color: rgba(255,255,255,0.35);
-      font-variant-numeric: tabular-nums;
-      z-index: 2;
-    }
-
-    .card-tag {
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.55);
-      margin-bottom: 6px;
-    }
-
-    .card-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: 24px;
-      color: #fff;
-      line-height: 1.15;
-      font-weight: 400;
-      margin-bottom: 12px;
-    }
-
-    .card-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: rgba(255,255,255,0.75);
-      background: rgba(255,255,255,0.12);
-      border: 0.5px solid rgba(255,255,255,0.2);
-      padding: 5px 14px;
-      border-radius: 999px;
-      width: fit-content;
-      transition: background 0.2s;
-    }
-
-    .card:hover .card-cta {
-      background: rgba(255,255,255,0.2);
-    }
-
-    /* ── ABOUT ── */
-    .about {
-      padding: 5rem 2.5rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      border-top: 0.5px solid var(--border);
-    }
-
-    @media (max-width: 700px) {
-      .about { grid-template-columns: 1fr; gap: 2rem; }
-    }
-
-    .about-left h2 {
-      font-family: 'DM Serif Display', serif;
-      font-size: 36px;
-      font-weight: 400;
-      letter-spacing: -1px;
-      line-height: 1.2;
-      margin-bottom: 1.25rem;
-    }
-
-    .about-left h2 em {
-      font-style: italic;
-      color: var(--text-2);
-    }
-
-    .about-left p {
-      font-size: 14px;
-      color: var(--text-2);
-      line-height: 1.8;
-      margin-bottom: 1rem;
-    }
-
-    .about-right {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .skill-group-label {
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--text-3);
-      margin-bottom: 0.6rem;
-    }
-
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .skill-tag {
-      font-size: 12px;
-      padding: 5px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-2);
-      color: var(--text-2);
-      border: 0.5px solid var(--border);
-    }
-
-    /* ── CONTACT ── */
-    .contact {
-      padding: 3rem 2.5rem 4rem;
-      border-top: 0.5px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-    }
-
-    .contact-left h3 {
-      font-family: 'DM Serif Display', serif;
-      font-size: 28px;
-      font-weight: 400;
-      letter-spacing: -0.5px;
-      margin-bottom: 0.4rem;
-    }
-
-    .contact-left p {
-      font-size: 14px;
-      color: var(--text-2);
-    }
-
-    .contact-btn {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 500;
-      padding: 12px 28px;
-      background: var(--text);
-      color: var(--bg);
-      border: none;
-      border-radius: 999px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: opacity 0.2s;
-      display: inline-block;
-    }
-
-    .contact-btn:hover { opacity: 0.8; }
-
-    /* ── FOOTER ── */
-    footer {
-      padding: 1.5rem 2.5rem;
-      border-top: 0.5px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--text-3);
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    /* ── HERO CTA + AVAILABILITY ── */
-    .hero-cta {
-      display: flex;
-      gap: 10px;
-      margin-top: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary, .btn-ghost {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 500;
-      padding: 11px 24px;
-      border-radius: 999px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: all 0.2s;
-    }
-
-    .btn-primary { background: var(--text); color: var(--bg); border: 0.5px solid var(--text); }
-    .btn-primary:hover { opacity: 0.85; }
-    .btn-ghost { background: transparent; color: var(--text); border: 0.5px solid var(--border-2); }
-    .btn-ghost:hover { border-color: var(--text); }
-
-    .availability {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--text-2);
-      margin-top: 1.75rem;
-    }
-
-    .avail-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #35c466;
-      box-shadow: 0 0 0 3px rgba(53,196,102,0.18);
-    }
-
-    /* ── CLIENT STRIP ── */
-    .clients {
-      padding: 1.5rem 2.5rem 2.75rem;
-      border-top: 0.5px solid var(--border);
-    }
-
-    .clients-label {
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--text-2);
-      font-weight: 500;
-      margin-bottom: 1rem;
+    @font-face{font-family:"Rethink Sans";src:url(fonts/rethink-sans.woff2) format("woff2");font-weight:400 800;font-display:swap}
+    :root{color-scheme:light;--bg:#fff;--ink:#17181c;--mid:#5c5f68;--line:#e6e7ea;--soft:#f4f5f6;
+      --blue:#138bbf;--coral:#f4623a;--pink:#ffc2bb;--green:#1f7a52;--yellow:#fbdc6e;--sky:#cbdbe5}
+    *{box-sizing:border-box;min-width:0}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Rethink Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%;height:auto}
+    a{color:inherit}
+    h1,h2,p{margin:0}
+    .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+    :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+    .skip{position:absolute;left:16px;top:-80px;z-index:20;background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px}
+    .skip:focus{top:12px}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;font-size:16px;font-weight:600;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color .2s,transform .2s}
+    .btn:hover{background:var(--soft)}
+    .btn:active{transform:scale(.97)}
+    .btn.main{background:var(--ink);border-color:var(--ink);color:#fff}
+    .btn.main:hover{background:#34363d}
+
+    /* bar */
+    .bar{position:sticky;top:16px;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
+    .bar .who,.bar nav{background:#fff;border:1px solid var(--line);border-radius:99px;box-shadow:0 4px 16px rgb(23 24 28/.06)}
+    .who{display:flex;align-items:center;gap:10px;padding:5px 18px 5px 5px;font-weight:600;text-decoration:none;white-space:nowrap}
+    .who img{width:38px;height:38px;border-radius:50%}
+    .bar nav{display:flex;align-items:center;padding:4px;font-size:15px}
+    .bar nav a{white-space:nowrap;display:flex;align-items:center;min-height:40px;padding:0 15px;border-radius:99px;text-decoration:none;font-weight:500}
+    .bar nav a:hover{background:var(--soft)}
+    .bar nav .mail{background:var(--ink);color:#fff}
+    .bar nav .mail:hover{background:#34363d}
+
+    /* hero */
+    .hero{text-align:center;padding:clamp(56px,10vh,104px) 20px 0}
+    h1{font-size:clamp(50px,8.4vw,104px);line-height:.98;font-weight:700;letter-spacing:-.045em}
+    .role{font-size:clamp(22px,2.6vw,30px);line-height:1.25;font-weight:500;color:var(--mid);margin-top:16px}
+    .open{margin-top:14px;font-size:16px;font-weight:500;color:var(--green)}
+
+    /* drifting strip */
+    .strip{position:relative;overflow:hidden;height:600px;margin-top:20px;cursor:grab;touch-action:pan-y;user-select:none}
+    .strip.held{cursor:grabbing}
+    .track{position:absolute;left:0;top:0;display:flex;will-change:transform}
+    .set{position:relative;width:2560px;height:600px;flex:none}
+    .set>*{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:rotate(var(--r,0deg))}
+    .set .card img{width:100%}
+    .set img{-webkit-user-drag:none}
+    .card{border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px rgb(23 24 28/.08)}
+    .tag{width:auto!important;padding:6px 14px;border-radius:99px;font-size:15px;font-weight:600;line-height:1.3;white-space:nowrap;background:var(--c);color:var(--ink)}
+    .hold{position:absolute;right:max(20px,50vw - 540px);bottom:4px;font-size:14px;min-height:44px;padding:0 18px;z-index:2}
+
+    /* statement */
+    .say{padding-block:clamp(72px,10vw,132px)}
+    .say p{font-size:clamp(26px,3.7vw,43px);line-height:1.24;font-weight:500;letter-spacing:-.022em;text-wrap:pretty}
+    .say p+p{margin-top:.8em;font-size:18px;line-height:1.55;letter-spacing:0;font-weight:400;color:var(--mid);max-width:62ch}
+
+    /* work */
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 28px;padding-bottom:132px}
+    .grid>a{text-decoration:none;display:block}
+    .grid>a:nth-child(even){transform:translateY(88px)}
+    .cover{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--b)}
+    .cap{margin-top:14px;font-size:17px;line-height:1.4}
+    .cap b{font-weight:700}
+    .cap span{display:block;color:var(--mid)}
+    .grid>a:hover .cap b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+
+    .nv img{position:absolute;left:9%;top:9%;width:82%;max-width:none;border-radius:8px 8px 0 0;animation:nv 26s ease-in-out infinite alternate}
+    @keyframes nv{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(-86%)}}
+
+    .gt img{position:absolute;left:var(--x);top:var(--y);width:var(--w);--t:rotate(var(--r));transform:var(--t);animation:gt 9s var(--d) cubic-bezier(.3,1.5,.5,1) infinite both}
+    @keyframes gt{0%{opacity:0;transform:translateY(-46%) var(--t) scale(1.25)}6%,86%{opacity:1;transform:var(--t)}92%,100%{opacity:0;transform:translateY(20%) var(--t)}}
+
+    .cf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:cf 14s var(--d) infinite both}
+    @keyframes cf{0%{transform:translateY(101%);z-index:2}4%,25%{transform:none;z-index:2}29%{transform:none;z-index:1}30%,100%{transform:translateY(101%);z-index:0}}
+    .cf img:first-child{animation-name:cf0}
+    @keyframes cf0{0%,25%{transform:none;z-index:2}29%{transform:none;z-index:1}30%,96%{transform:translateY(101%);z-index:0}96.1%{z-index:2;transform:translateY(101%)}100%{transform:none;z-index:2}}
+
+    .in .bgd{width:100%;height:100%;object-fit:cover}
+    .in .pg{position:absolute;bottom:-14%;left:var(--x);width:27%;border-radius:4px;box-shadow:0 6px 24px rgb(23 24 28/.18);animation:pg 11s var(--d) cubic-bezier(.2,.9,.3,1) infinite both}
+    @keyframes pg{0%,18%{transform:translateY(125%) rotate(0)}28%,82%{transform:rotate(var(--r))}92%,100%{transform:translateY(125%) rotate(0)}}
+
+    .more{text-align:center;padding-top:20px}
+    details>summary{list-style:none;width:max-content;margin-inline:auto}
+    summary::-webkit-details-marker{display:none}
+    .rest{list-style:none;margin:32px 0 0;padding:0;text-align:left;border-top:1px solid var(--line)}
+    .rest a{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+    .rest img{width:104px;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+    .rest b{font-size:20px;font-weight:600}
+    .rest span{color:var(--mid)}
+    .rest a:hover b{text-decoration:underline;text-underline-offset:4px}
+
+    /* loom */
+    .how{padding-top:clamp(96px,12vw,160px)}
+    h2{font-size:clamp(34px,5.2vw,60px);line-height:1.05;font-weight:700;letter-spacing:-.035em;text-align:center;text-wrap:balance}
+    #loom{position:relative;margin-top:44px}
+    #loom svg{display:block;width:100%}
+    #loom .out{position:absolute;display:flex;align-items:center;gap:14px;font-weight:600;transform:translateY(-50%)}
+    #loom .out img{width:104px;height:72px;object-fit:cover;border-radius:10px;box-shadow:0 0 0 1px rgb(23 24 28/.08)}
+    #loom .out img.p{object-fit:contain;box-shadow:none}
+    #loom.v .out{flex-direction:column;gap:8px;transform:translateX(-50%);font-size:14px}
+    #loom.v .out img{width:70px;height:54px}
+    .bead{animation:bead var(--s) var(--d) linear infinite;offset-rotate:0deg}
+    @keyframes bead{0%{offset-distance:0%}100%{offset-distance:100%}}
+    .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:36px}
+    .steps b{display:block;font-size:21px;font-weight:700}
+    .steps p{color:var(--mid);margin-top:4px}
+
+    /* close */
+    .bye{margin-top:clamp(96px,12vw,160px);background:var(--sky);text-align:center;padding:clamp(56px,8vw,104px) 20px 0;overflow:hidden}
+    .bye .to{margin-top:14px;font-size:19px}
+    .bye .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+    .bye .btn:not(.main){border-color:transparent}
+    .row{display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,2vw,28px);margin:56px auto -30px;width:min(1080px,100%)}
+    .row img{width:clamp(70px,14vw,160px);flex:0 1 auto;transform:rotate(var(--r));transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+    .row img:hover{transform:rotate(0) translateY(-22px)}
+    footer{background:var(--ink);color:#fff;position:relative}
+    footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;padding-block:26px;font-size:15px}
+    footer a{display:inline-block;padding:4px 0;margin-left:20px}
+    footer a:first-child{margin-left:0}
+
+    .still .cover img,.still .bead{animation-play-state:paused}
+    @media(max-width:760px){
+      .bar nav a:not(.mail):not(.keep){display:none}
+      .strip,.set{height:470px}.set{width:2020px}
+      .set>*{left:calc(var(--x)*.79);top:calc(var(--y)*.78);width:calc(var(--w)*.79)}
+      .grid{grid-template-columns:minmax(0,1fr);gap:40px;padding-bottom:20px}
+      .grid>a:nth-child(even){transform:none}
+      .rest a{grid-template-columns:84px minmax(0,1fr);gap:2px 16px}.rest img{width:84px;grid-row:span 2}.rest b{align-self:end}.rest span{align-self:start}
+      .steps{grid-template-columns:minmax(0,1fr);gap:22px}
+      .row img:nth-child(n+5){display:none}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .cover img,.bead{animation:none!important}
+      .cf img:not(:first-child){display:none}
+      .strip{overflow-x:auto}.hold{display:none}
+      .row img,.btn{transition:none}
     }
-
-    .clients-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1.25rem 2.5rem;
-    }
-
-    .client-name {
-      font-family: 'DM Serif Display', serif;
-      font-size: 20px;
-      color: var(--text);
-      letter-spacing: -0.3px;
-      opacity: 0.85;
-      transition: opacity 0.2s, color 0.2s;
-    }
-
-    .client-name:hover { opacity: 1; }
-
-    /* ── BENTO HERO TILE ── */
-    .card.hero-span { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
-
-    @media (max-width: 900px) {
-      .card.hero-span { grid-column: auto; grid-row: auto; aspect-ratio: 4 / 3; }
-    }
-
-    /* card-as-link + framing so covers read as contained, not bleeding */
-    a.card { text-decoration: none; color: inherit; display: block; }
-    .card { box-shadow: inset 0 0 0 0.5px var(--border-2); }
-
-    .card-feat-badge, .card-self-badge {
-      position: absolute;
-      top: 1.1rem;
-      right: 1.4rem;
-      font-size: 9px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      font-weight: 500;
-      color: #fff;
-      background: #14140f;
-      padding: 5px 11px;
-      border-radius: 999px;
-      z-index: 3;
-    }
-
-    .card-self-badge {
-      background: rgba(255,255,255,0.18);
-      border: 0.5px solid rgba(255,255,255,0.3);
-      backdrop-filter: blur(8px);
-    }
-
-    /* ── UTILS ── */
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0,0,0,0);
-    }
-
-    .hidden { display: none !important; }
-
-    ::selection {
-      background: var(--text);
-      color: var(--bg);
-    }
-
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--bg-3); border-radius: 3px; }
   </style>
 </head>
 <body>
+<a class="skip" href="#work">Skip to work</a>
 
-  <!-- NAV -->
-  <nav>
-    <a href="/" class="logo">John <em>Francis</em></a>
-    <ul class="nav-links">
-      <li><a href="#work">Work</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><a href="/John-Francis-Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
-      <li><a href="https://www.linkedin.com/in/john-francis-amalanathan-18835847/" target="_blank" rel="noopener">LinkedIn</a></li>
-    </ul>
+<header class="bar wrap">
+  <a class="who" href="#top"><img src="images/home/avatar.webp" width="38" height="38" alt="" />John Francis</a>
+  <nav aria-label="Main">
+    <a class="keep" href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="/John-Francis-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <a class="mail" href="mailto:johnfrancisa548@gmail.com">Email me</a>
   </nav>
+</header>
 
-  <!-- HERO -->
+<main id="top">
   <section class="hero">
-    <div class="hero-text reveal">
-      <p class="hero-eyebrow">Senior Brand Designer &nbsp;·&nbsp; Bangalore, India</p>
-      <h1>Brand thinking,<br><em>digital craft.</em></h1>
-      <p>I design brand identities, campaign systems, and digital experiences for tech companies — with 10 years across B2B SaaS and enterprise, from Narvar and Microsoft to Thoughtworks, Cisco and now Ascendion.</p>
-      <div class="hero-cta">
-        <a href="#work" class="btn-primary">View work &darr;</a>
-        <a href="mailto:johnfrancisa548@gmail.com" class="btn-ghost">Get in touch</a>
+    <h1>john francis</h1>
+    <p class="role">AI-native designer</p>
+    <p class="open">Open to full-time, freelance and fractional work</p>
+  </section>
+
+  <div class="strip" id="strip">
+    <div class="track">
+      <div class="set">
+        <img src="images/home/me-stamp.webp" width="688" height="843" style="--x:60px;--y:40px;--w:330px;--r:-5deg" alt="John Francis smiling, in a cap and T-shirt, drawn as a postage stamp" />
+        <img src="images/home/p-boat.webp" width="248" height="287" style="--x:360px;--y:372px;--w:172px;--r:8deg" alt="Sailboat stamp patch for San Diego" />
+        <div class="card" style="--x:440px;--y:92px;--w:270px;--r:4deg"><img src="images/home/c-excel.webp" width="700" height="700" alt="Coefficient ad: Excel" /></div>
+        <span class="tag" style="--x:590px;--y:338px;--c:var(--yellow)">Campaigns</span>
+        <img src="images/home/p-script.webp" width="374" height="232" style="--x:590px;--y:398px;--w:270px;--r:-4deg" alt="San Diego script patch with palm trees" />
+        <div class="card" style="--x:760px;--y:60px;--w:440px;--r:-3deg"><img src="images/home/narvar-top.webp" width="900" height="562" alt="Narvar homepage hero" /></div>
+        <span class="tag" style="--x:1070px;--y:312px;--c:#cfe4ff">Websites</span>
+        <img src="images/home/p-sun.webp" width="248" height="283" style="--x:900px;--y:362px;--w:182px;--r:7deg" alt="Sun stamp patch" />
+        <div class="card" style="--x:1130px;--y:372px;--w:340px;--r:3deg"><img src="images/home/i-uplift.webp" width="1300" height="582" alt="Insider Uplift 2025 event identity" /></div>
+        <div class="card" style="--x:1260px;--y:20px;--w:210px;--r:5deg"><img src="images/home/b-poster.webp" width="560" height="842" alt="Bangalore Craft Beer Crawl poster" /></div>
+        <span class="tag" style="--x:1410px;--y:300px;--c:var(--pink)">Posters</span>
+        <img src="images/home/p-lighthouse.webp" width="248" height="302" style="--x:1520px;--y:64px;--w:188px;--r:-7deg" alt="Lighthouse stamp patch" />
+        <img src="images/home/p-diamond.webp" width="376" height="227" style="--x:1500px;--y:384px;--w:290px;--r:-5deg" alt="Retro San Diego badge" />
+        <span class="tag" style="--x:1690px;--y:330px;--c:#c9ecd8">Event identity</span>
+        <div class="card" style="--x:1770px;--y:46px;--w:270px;--r:3deg"><img src="images/home/c-dash.webp" width="700" height="700" alt="Coefficient ad: describe the dashboard, get the dashboard" /></div>
+        <div class="card" style="--x:1850px;--y:352px;--w:178px;--r:-6deg"><img src="images/home/i-page1.webp" width="504" height="648" alt="Page from the Insider beauty growth guide" /></div>
+        <img src="images/home/p-sunset.webp" width="248" height="256" style="--x:2090px;--y:82px;--w:196px;--r:6deg" alt="Sunset stamp patch" />
+        <span class="tag" style="--x:2000px;--y:330px;--c:#ffd9c7">Editorial</span>
+        <div class="card" style="--x:2100px;--y:372px;--w:212px;--r:4deg"><img src="images/home/c-gap.webp" width="700" height="700" alt="Coefficient ad: Close the Gap" /></div>
+        <img src="images/home/p-narvar.webp" width="250" height="252" style="--x:2330px;--y:150px;--w:178px;--r:-6deg" alt="Round Narvar patch with sun and waves" />
+        <img src="images/home/p-buoy.webp" width="248" height="204" style="--x:2350px;--y:392px;--w:184px;--r:7deg" alt="Lifebuoy stamp patch" />
       </div>
-      <div class="availability"><span class="avail-dot"></span> Open to opportunities &mdash; full-time, freelance &amp; fractional</div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <img class="hv hv1" src="images/narvar.jpg" alt="Narvar homepage redesign showcasing dark interface with AI platform visualization" width="1200" height="900" loading="eager" />
-      <img class="hv hv2" src="images/bcc26.jpg" alt="BCC'26 festival poster with illustrated raised glass and Bangalore landmarks" width="1200" height="900" loading="eager" />
-      <img class="hv hv3" src="images/insider.jpg" alt="Insider editorial layout featuring bold typography and beauty product photography" width="1200" height="900" loading="eager" />
-    </div>
-  </section>
-
-  <!-- CLIENT STRIP -->
-  <section class="clients reveal">
-    <p class="clients-label">Selected clients &amp; teams</p>
-    <div class="clients-row">
-      <span class="client-name">Narvar</span>
-      <span class="client-name">Microsoft</span>
-      <span class="client-name">Thoughtworks</span>
-      <span class="client-name">Cisco</span>
-      <span class="client-name">Ascendion</span>
-      <span class="client-name">Insider</span>
-      <span class="client-name">Coefficient</span>
-    </div>
-  </section>
-
-  <!-- GRID HEADER -->
-  <div id="work" class="section-header reveal">
-    <span class="section-label">Selected work &mdash; 9 projects</span>
-    <div class="filters">
-      <button class="filter-btn active" onclick="filter('all', this)" aria-pressed="true">All</button>
-      <button class="filter-btn" onclick="filter('brand', this)" aria-pressed="false">Brand</button>
-      <button class="filter-btn" onclick="filter('digital', this)" aria-pressed="false">Digital</button>
-      <button class="filter-btn" onclick="filter('campaign', this)" aria-pressed="false">Campaign</button>
-    </div>
+    <button class="btn hold" id="hold" type="button">Pause motion</button>
   </div>
 
-  <!-- PROJECT GRID -->
-  <section class="grid">
-
-    <a class="card hero-span reveal" href="work/narvar.html" data-tags="digital" aria-label="Narvar case study">
-      <span class="card-num">01</span>
-      <img class="card-img" src="images/narvar.jpg" width="1200" height="900" alt="Narvar — project cover" loading="eager" onerror="this.src='https://placehold.co/600x450/0A1A3F/6FA8FF?text=Narvar'" />
-      <div class="card-overlay">
-        <div class="card-tag">Ecommerce &middot; Website Redesign</div>
-        <div class="card-title">Narvar</div>
-        <div class="card-cta">View case study &rarr;</div>
-      </div>
-    </a>
-
-    <a class="card reveal" href="work/insider.html" data-tags="digital campaign" aria-label="Insider case study">
-      <span class="card-num">02</span>
-      <img class="card-img" src="images/insider.jpg" width="1200" height="900" alt="Insider — project cover" loading="eager" onerror="this.src='https://placehold.co/600x450/F5EDE4/D85A30?text=Insider'" />
-      <div class="card-overlay">
-        <div class="card-tag">Beauty &amp; Retail &middot; Editorial</div>
-        <div class="card-title">Insider</div>
-        <div class="card-cta">View case study &rarr;</div>
-      </div>
-    </a>
-
-    <a class="card reveal" href="work/coefficient.html" data-tags="digital campaign" aria-label="Coefficient case study">
-      <span class="card-num">03</span>
-      <img class="card-img" src="images/coefficient.jpg" width="1200" height="900" alt="Coefficient — project cover" loading="eager" onerror="this.src='https://placehold.co/600x450/101418/36C98A?text=Coefficient'" />
-      <div class="card-overlay">
-        <div class="card-tag">B2B SaaS &middot; Paid Social</div>
-        <div class="card-title">Coefficient</div>
-        <div class="card-cta">View case study &rarr;</div>
-      </div>
-    </a>
-
-    <a class="card reveal" href="work/gathers.html" data-tags="brand" aria-label="Gathers for Narvar case study">
-      <span class="card-num">04</span>
-      <img class="card-img" loading="lazy" src="images/gathers.jpg" width="1200" height="900" alt="Gathers for Narvar — project cover" onerror="this.src='https://placehold.co/600x450/14213D/F2A74B?text=Gathers'" />
-      <div class="card-overlay">
-        <div class="card-tag">Events &middot; Merchandise</div>
-        <div class="card-title">Gathers for Narvar</div>
-        <div class="card-cta">View case study &rarr;</div>
-      </div>
-    </a>
-
-    <a class="card reveal" href="work/semicab.html" data-tags="brand" aria-label="SemiCab case study">
-      <span class="card-num">05</span>
-      <img class="card-img" loading="lazy" src="images/semicab.jpg" width="1200" height="900" alt="SemiCab — project cover" onerror="this.src='https://placehold.co/600x450/141414/FF5500?text=SemiCab'" />
-      <div class="card-overlay">
-        <div class="card-tag">Logistics &middot; Brand &amp; Narrative</div>
-        <div class="card-title">SemiCab</div>
-        <div class="card-cta">View case study &rarr;</div>
-      </div>
-    </a>
-
-    <a class="card reveal" href="work/sensecloud.html" data-tags="brand digital" aria-label="Sensecloud case study">
-      <span class="card-num">06</span>
-      <img class="card-img" loading="lazy" src="images/sensecloud.jpg" width="1200" height="900" alt="Sensecloud — project cover" onerror="this.src='https://placehold.co/600x450/F0EDE8/E24B4A?text=Sensecloud'" />
-      <div class="card-overlay">
-        <div class="card-tag">SaaS &middot; Brand &amp; Digital</div>
-        <div class="card-title">Sensecloud</div>
-        <div class="card-cta">View case study &rarr;</div>
-      </div>
-    </a>
-
-    <a class="card reveal" href="work/bcc26.html" data-tags="brand campaign" aria-label="BCC'26 case study">
-      <span class="card-num">07</span>
-      <span class="card-self-badge">Self-initiated</span>
-      <img class="card-img" loading="lazy" src="images/bcc26.jpg" width="1200" height="900" alt="BCC'26 — project cover" onerror="this.src='https://placehold.co/600x450/2E7D4F/FFFFFF?text=BCC26'" />
-      <div class="card-overlay">
-        <div class="card-tag">Events &middot; Brand Campaign</div>
-        <div class="card-title">BCC&rsquo;26</div>
-        <div class="card-cta">View case study &rarr;</div>
-      </div>
-    </a>
-
-    <a class="card reveal" href="work/epsilon.html" data-tags="digital campaign" aria-label="Epsilon case study">
-      <span class="card-num">08</span>
-      <span class="card-self-badge">Self-initiated</span>
-      <img class="card-img" loading="lazy" src="images/epsilon.jpg" width="1200" height="900" alt="Epsilon — project cover" onerror="this.src='https://placehold.co/600x450/1A298E/C8D8FF?text=Epsilon'" />
-      <div class="card-overlay">
-        <div class="card-tag">AdTech &middot; Campaign</div>
-        <div class="card-title">Epsilon</div>
-        <div class="card-cta">View case study &rarr;</div>
-      </div>
-    </a>
-
-    <a class="card reveal" href="work/nile.html" data-tags="digital campaign brand" aria-label="Nile Secure case study">
-      <span class="card-num">09</span>
-      <span class="card-self-badge">Self-initiated</span>
-      <img class="card-img" loading="lazy" src="images/nile.jpg" width="1200" height="900" alt="Nile Secure — project cover" onerror="this.src='https://placehold.co/600x450/050510/FF3CA0?text=Nile+Secure'" />
-      <div class="card-overlay">
-        <div class="card-tag">Network Security &middot; Digital &amp; Campaign</div>
-        <div class="card-title">Nile Secure</div>
-        <div class="card-cta">View case study &rarr;</div>
-      </div>
-    </a>
-
+  <section class="say wrap" id="about">
+    <p>I’m a designer in Bengaluru with 10+ years in brand and digital. I take tech companies from a rough brief to a finished identity, website or campaign, with AI in the workflow from the first sketch.</p>
+    <p>I lead design on the global marketing team at Ascendion. Before that I designed for Narvar, Microsoft, Thoughtworks, Cisco, Insider and Coefficient.</p>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about" class="about">
-    <div class="about-left reveal">
-      <h2>Design that moves<br><em>brands forward.</em></h2>
-      <p>I'm John Francis, a Brand &amp; Digital Designer based in Bangalore with 10 years across brand identity, campaign design, motion, AI-assisted production, and interactive design. I currently lead design on the global marketing team at Ascendion.</p>
-      <p>Along the way I've designed for Narvar, Microsoft, Thoughtworks, Cisco, Insider and Coefficient — from early-stage startups to established enterprise platforms, always anchored in clear strategy and sharp visual execution.</p>
+  <section class="wrap" id="work" aria-label="Work">
+    <div class="grid">
+      <a href="work/narvar.html">
+        <div class="cover nv" style="--b:#070b2e"><img src="images/home/narvar-page.webp" width="1000" height="5186" alt="" /></div>
+        <p class="cap"><b>Narvar</b>, a homepage for a post-purchase platform<span>Web design, visual system</span></p>
+      </a>
+      <a href="work/gathers.html">
+        <div class="cover gt" style="--b:var(--sky)">
+          <img src="images/home/p-lighthouse.webp" style="--x:7%;--y:9%;--w:19%;--r:-6deg;--d:0s" alt="" />
+          <img src="images/home/p-sun.webp" style="--x:30%;--y:11%;--w:18%;--r:5deg;--d:.25s" alt="" />
+          <img src="images/home/p-sunset.webp" style="--x:53%;--y:8%;--w:18%;--r:-4deg;--d:.5s" alt="" />
+          <img src="images/home/p-boat.webp" style="--x:75%;--y:10%;--w:18%;--r:6deg;--d:.75s" alt="" />
+          <img src="images/home/p-buoy.webp" style="--x:8%;--y:60%;--w:20%;--r:5deg;--d:1s" alt="" />
+          <img src="images/home/p-diamond.webp" style="--x:32%;--y:60%;--w:30%;--r:-3deg;--d:1.25s" alt="" />
+          <img src="images/home/p-script.webp" style="--x:66%;--y:57%;--w:29%;--r:3deg;--d:1.5s" alt="" />
+        </div>
+        <p class="cap"><b>Gathers for Narvar</b>, a build-your-own patch bar<span>Event identity, merchandise, signage</span></p>
+      </a>
+      <a href="work/coefficient.html">
+        <div class="cover cf" style="--b:#0c0d12">
+          <img src="images/home/cw-excel.webp" style="--d:0s" alt="" />
+          <img src="images/home/cw-dash.webp" style="--d:3.5s;object-fit:contain;background:#fff" alt="" />
+          <img src="images/home/cw-gap.webp" style="--d:7s" alt="" />
+          <img src="images/home/cw-revops.webp" style="--d:10.5s" alt="" />
+        </div>
+        <p class="cap"><b>Coefficient</b>, four ad ideas for live spreadsheets<span>Paid social, campaign concepts</span></p>
+      </a>
+      <a href="work/insider.html">
+        <div class="cover in" style="--b:#f5f19c">
+          <img class="bgd" src="images/home/i-uplift.webp" alt="" />
+          <img class="pg" src="images/home/i-page1.webp" style="--x:12%;--r:-6deg;--d:0s" alt="" />
+          <img class="pg" src="images/home/i-page2.webp" style="--x:61%;--r:6deg;--d:.3s" alt="" />
+        </div>
+        <p class="cap"><b>Insider</b>, a beauty growth guide and an event brand<span>Editorial, event identity, display ads</span></p>
+      </a>
     </div>
-    <div class="about-right reveal">
-      <div>
-        <p class="skill-group-label">Brand &amp; Identity</p>
-        <div class="skill-tags">
-          <span class="skill-tag">Brand Identity</span>
-          <span class="skill-tag">Visual Systems</span>
-          <span class="skill-tag">Logo Design</span>
-          <span class="skill-tag">Typography</span>
-          <span class="skill-tag">Colour Strategy</span>
-          <span class="skill-tag">Illustration</span>
-          <span class="skill-tag">Infographics</span>
-          <span class="skill-tag">Packaging</span>
-        </div>
-      </div>
-      <div>
-        <p class="skill-group-label">Digital &amp; Campaign</p>
-        <div class="skill-tags">
-          <span class="skill-tag">Landing Pages</span>
-          <span class="skill-tag">Display Ads</span>
-          <span class="skill-tag">Email Design</span>
-          <span class="skill-tag">LinkedIn Creative</span>
-          <span class="skill-tag">Editorial Layout</span>
-          <span class="skill-tag">Layout</span>
-          <span class="skill-tag">Visual Hierarchy</span>
-        </div>
-      </div>
-      <div>
-        <p class="skill-group-label">Motion &amp; AI</p>
-        <div class="skill-tags">
-          <span class="skill-tag">Motion Graphics</span>
-          <span class="skill-tag">AI Video Production</span>
-          <span class="skill-tag">Higgsfield AI</span>
-          <span class="skill-tag">Runway ML</span>
-          <span class="skill-tag">Midjourney</span>
-        </div>
-      </div>
-      <div>
-        <p class="skill-group-label">Production &amp; Leadership</p>
-        <div class="skill-tags">
-          <span class="skill-tag">Print Production</span>
-          <span class="skill-tag">InDesign</span>
-          <span class="skill-tag">Mentoring Designers</span>
-        </div>
-      </div>
-      <div>
-        <p class="skill-group-label">Tools</p>
-        <div class="skill-tags">
-          <span class="skill-tag">Figma</span>
-          <span class="skill-tag">After Effects</span>
-          <span class="skill-tag">Illustrator</span>
-          <span class="skill-tag">Photoshop</span>
-          <span class="skill-tag">InDesign</span>
-          <span class="skill-tag">Canva</span>
-          <span class="skill-tag">Keynote</span>
-          <span class="skill-tag">Google Slides</span>
-        </div>
-      </div>
+    <details class="more">
+      <summary class="btn">See the other five projects</summary>
+      <ul class="rest">
+        <li><a href="work/semicab.html"><img loading="lazy" src="images/semicab.jpg" alt="" /><b>SemiCab</b><span>Logistics brand and narrative</span></a></li>
+        <li><a href="work/sensecloud.html"><img loading="lazy" src="images/sensecloud.jpg" alt="" /><b>Sensecloud</b><span>SaaS brand and digital</span></a></li>
+        <li><a href="work/bcc26.html"><img loading="lazy" src="images/bcc26.jpg" alt="" /><b>BCC’26</b><span>Festival campaign, self-initiated</span></a></li>
+        <li><a href="work/epsilon.html"><img loading="lazy" src="images/epsilon.jpg" alt="" /><b>Epsilon</b><span>AdTech campaign, self-initiated</span></a></li>
+        <li><a href="work/nile.html"><img loading="lazy" src="images/nile.jpg" alt="" /><b>Nile Secure</b><span>Network security campaign, self-initiated</span></a></li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="how wrap" id="how">
+    <h2>Tangled brief in, finished work out</h2>
+    <div id="loom" role="img" aria-label="Four tangled threads enter on one side, pass through AI and then craft, and come out straight as a website, ads, event identity and editorial."></div>
+    <div class="steps">
+      <div><b>Brief</b><p>I untangle it first: who it’s for, what has to change, and what can be left out.</p></div>
+      <div><b>AI + craft</b><p>AI opens up many directions fast. I choose, redraw and refine by hand until one is right.</p></div>
+      <div><b>Launch</b><p>One idea, finished for every place it has to live, from the homepage to a patch.</p></div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="contact reveal">
-    <div class="contact-left">
-      <h3>Let's work together</h3>
-      <p>Open to opportunities — full-time, freelance and fractional work. Based in Bangalore, working North American hours.</p>
+  <section class="bye" id="contact">
+    <h2>Got something to untangle?</h2>
+    <p class="to">johnfrancisa548@gmail.com</p>
+    <div class="acts">
+      <a class="btn main" href="mailto:johnfrancisa548@gmail.com">Email me</a>
+      <button class="btn" id="copy" type="button">Copy address</button>
+      <a class="btn" href="/John-Francis-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
     </div>
-    <a class="contact-btn" href="mailto:johnfrancisa548@gmail.com">Get in touch &rarr;</a>
+    <div class="row" aria-hidden="true">
+      <img src="images/home/p-sunset.webp" style="--r:-7deg" alt="" /><img src="images/home/p-lighthouse.webp" style="--r:4deg" alt="" /><img src="images/home/me-stamp.webp" style="--r:-3deg" alt="" /><img src="images/home/p-boat.webp" style="--r:6deg" alt="" /><img src="images/home/p-sun.webp" style="--r:-5deg" alt="" /><img src="images/home/p-narvar.webp" style="--r:5deg" alt="" />
+    </div>
   </section>
+</main>
 
-  <!-- FOOTER -->
-  <footer>
-    <span>&copy; 2026 John Francis</span>
-    <span>Bangalore, India &nbsp;·&nbsp; <a href="mailto:johnfrancisa548@gmail.com" style="color:inherit;text-decoration:none">johnfrancisa548@gmail.com</a> &nbsp;·&nbsp; <a href="/John-Francis-Resume.pdf" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Resume</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/john-francis-amalanathan-18835847/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">LinkedIn</a></span>
-  </footer>
+<footer><div class="wrap"><span>© 2026 John Francis, Bengaluru</span><span><a href="https://www.linkedin.com/in/john-francis-amalanathan-18835847/" target="_blank" rel="noopener">LinkedIn</a><a href="#top">Back to top</a></span></div></footer>
 
-  <script>
-    function filter(type, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => {
-        b.classList.remove('active');
-        b.setAttribute('aria-pressed', 'false');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-pressed', 'true');
-      document.querySelectorAll('.card').forEach(card => {
-        const tags = card.dataset.tags || '';
-        card.classList.toggle('hidden', type !== 'all' && !tags.includes(type));
-      });
-    }
-  </script>
-  <script>
-  /* Progressive scroll-reveal: adds .is-visible as elements enter the viewport.
-     Hidden state is gated on html.reveal-on, added here only when motion is OK,
-     so content always shows if JS is blocked or reduced-motion is set. */
-  (function () {
-    var root = document.documentElement;
-    if (!('IntersectionObserver' in window)) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    root.classList.add('reveal-on');
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    function start(){ document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); }); }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-    else start();
-  })();
-  </script>
+<script>
+{
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const strip = document.getElementById('strip'), track = strip.querySelector('.track'), set = track.firstElementChild;
+  const hold = document.getElementById('hold');
+  let still = false, x = 0, drag = null, last = 0, seen = true;
+
+  // drifting strip: a second copy makes the loop seamless
+  if (!calm) {
+    const twin = set.cloneNode(true);
+    twin.setAttribute('aria-hidden', 'true');
+    twin.querySelectorAll('img').forEach(i => i.alt = '');
+    track.append(twin);
+    if (innerWidth > set.offsetWidth) track.append(twin.cloneNode(true));
+    x = -Math.max(0, 30);
+    const step = t => {
+      const dt = Math.min(50, t - last); last = t;
+      if (seen && !still && !drag) x -= dt * .032;
+      const w = set.offsetWidth; x = ((x % w) - w) % w;
+      if (seen) track.style.transform = `translate3d(${x}px,0,0)`;
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    new IntersectionObserver(e => seen = e[0].isIntersecting).observe(strip);
+    strip.addEventListener('pointerdown', e => { if (e.target === hold) return; drag = { p: e.clientX, x }; strip.setPointerCapture(e.pointerId); strip.classList.add('held'); });
+    strip.addEventListener('pointermove', e => { if (drag) x = drag.x + e.clientX - drag.p; });
+    for (const n of ['pointerup', 'pointercancel']) strip.addEventListener(n, () => { drag = null; strip.classList.remove('held'); });
+    strip.addEventListener('dragstart', e => e.preventDefault());
+  }
+  hold.onclick = () => { still = !still; document.body.classList.toggle('still', still); hold.textContent = still ? 'Play motion' : 'Pause motion'; };
+
+  // loom diagram, drawn at real pixel size: across on wide screens, downwards on phones
+  const box = document.getElementById('loom');
+  const threads = [
+    { c: '#138bbf', n: 'Website', i: 'narvar-top', wob: [.10, .92, .06, .70, .30] },
+    { c: '#f4623a', n: 'Ads', i: 'c-dash', wob: [.80, .02, .74, .16, .88] },
+    { c: '#1f7a52', n: 'Event identity', i: 'p-sunset', p: 1, wob: [.36, .62, .98, .26, .06] },
+    { c: '#e2ac12', n: 'Editorial', i: 'i-page1', wob: [.98, .34, .28, .94, .56] }];
+  let was = 0;
+  const loom = () => {
+    const w = box.clientWidth; if (!w || w === was) return; was = w;
+    const v = w < 720, L = v ? 640 : w - 270, C = v ? w : 400, H = v ? 740 : 400;
+    const pt = (u, k) => v ? [k * C, u * L] : [u * L, k * C];
+    const lane = i => .125 + i * .25;
+    const path = t => {
+      const i = threads.indexOf(t), us = [0, .09, .19, .28, .37], ks = t.wob;
+      const p = us.map((u, n) => pt(u, .04 + ks[n] * .92));
+      const mid = .36 + i * .093; // threads gather for the two frames
+      p.push(pt(.5, mid), pt(.6, mid), pt(.7, mid), pt(.88, lane(i)), pt(1, lane(i)));
+      let d = `M${p[0]}`;
+      for (let n = 0; n < p.length - 1; n++) {
+        const a = p[n - 1] || p[n], b = p[n], c = p[n + 1], e = p[n + 2] || c, s = n < 4 ? 4.2 : 6;
+        d += `C${b[0] + (c[0] - a[0]) / s},${b[1] + (c[1] - a[1]) / s} ${c[0] - (e[0] - b[0]) / s},${c[1] - (e[1] - b[1]) / s} ${c}`;
+      }
+      return d;
+    };
+    const frame = (u, label, fill) => {
+      const [cx, cy] = pt(u, .5), a = v ? 250 : 74, b = v ? 58 : 230;
+      return `<rect x="${cx - a / 2}" y="${cy - b / 2}" width="${a}" height="${b}" rx="${29}" fill="${fill}"/>
+        <text x="${v ? cx - a / 2 - 10 : cx}" y="${v ? cy + 7 : cy - b / 2 - 16}" text-anchor="${v ? 'end' : 'middle'}" font-size="${v ? 17 : 21}" font-weight="700" fill="#17181c">${label}</text>`;
+    };
+    const ds = threads.map(path);
+    box.className = v ? 'v' : '';
+    box.innerHTML = `<svg viewBox="0 0 ${w} ${H}" height="${H}" aria-hidden="true">
+      ${frame(.5, 'AI', '#cfe4ff')}${frame(.7, 'Craft', '#ffc2bb')}
+      ${ds.map((d, i) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="11"/><path d="${d}" fill="none" stroke="${threads[i].c}" stroke-width="5" stroke-linecap="round"/>`).join('')}
+      ${ds.map((d, i) => [0, 1].map(k => `<circle class="bead" r="8" fill="#fff" stroke="${threads[i].c}" stroke-width="5" style="offset-path:path('${d}');--s:${9 + i}s;--d:-${k * 4.6 + i * 1.3}s"/>`).join('')).join('')}
+      </svg>` + threads.map((t, i) => { const [a, b] = pt(1, lane(i)); return `<div class="out" style="left:${v ? a : a + 14}px;top:${v ? b + 12 : b}px"><img class="${t.p ? 'p' : ''}" src="images/home/${t.i}.webp" alt=""><span>${t.n}</span></div>`; }).join('');
+  };
+  loom(); new ResizeObserver(loom).observe(box);
+
+  const copy = document.getElementById('copy');
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText('johnfrancisa548@gmail.com'); copy.textContent = 'Copied'; }
+    catch { copy.textContent = 'Select the address above'; }
+    setTimeout(() => copy.textContent = 'Copy address', 1800);
+  };
+}
+</script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
