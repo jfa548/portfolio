@@ -81,9 +81,9 @@
     .say p+p{margin-top:.8em;font-size:18px;line-height:1.55;letter-spacing:0;font-weight:400;color:var(--mid);max-width:62ch}
 
     /* work */
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 28px;padding-bottom:132px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 28px;align-items:start;padding-bottom:44px}
     .grid>a{text-decoration:none;display:block}
-    .grid>a:nth-child(odd):not(.wide){transform:translateY(88px)}
+    .grid>.low{margin-top:88px}
     .grid>.wide{grid-column:1/-1}
     .wide .cover{aspect-ratio:2.1}
     .cover{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--b)}
@@ -99,6 +99,12 @@
     .nl .swipe{position:absolute;top:12%;left:-17.5%;width:100%;height:76%;display:flex;gap:3%;animation:nl 13s cubic-bezier(.6,0,.2,1) infinite both}
     .nl img{flex:0 0 43%;width:43%;height:100%;object-fit:cover;border-radius:8px;box-shadow:0 0 0 1px rgb(255 255 255/.14)}
     @keyframes nl{0%,26%{transform:none}33%,59%{transform:translateX(-46%)}66%,92%{transform:translateX(-92%)}100%{transform:translateX(-138%)}}
+
+    .tw{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr)}
+    .tw i{position:relative}
+    .tw i::before,.tw i::after{content:"";position:absolute;inset:0;background:url(images/home/t-old.webp) var(--p)/400% 200%}
+    .tw i::after{background-image:url(images/home/t-new.webp);animation:tw 11s var(--d) cubic-bezier(.7,0,.2,1) infinite both}
+    @keyframes tw{0%,14%{clip-path:inset(0 100% 0 0)}22%,78%{clip-path:inset(0)}86%,100%{clip-path:inset(0 0 0 100%)}}
 
     .cf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:cf 12s var(--d) infinite both}
     @keyframes cf{0%{transform:translateY(101%);z-index:2}5%,33%{transform:none;z-index:2}38.5%{transform:none;z-index:1}39%,100%{transform:translateY(101%);z-index:0}}
@@ -154,13 +160,13 @@
     footer a{display:inline-block;padding:4px 0;margin-left:20px}
     footer a:first-child{margin-left:0}
 
-    .still .cover img,.still .swipe,.still .bead{animation-play-state:paused}
+    .still .cover img,.still .tw i::after,.still .swipe,.still .bead{animation-play-state:paused}
     @media(max-width:760px){
       .bar nav a:not(.mail):not(.keep){display:none}
       .strip,.set{height:470px}.set{width:2020px}
       .set>*{left:calc(var(--x)*.79);top:calc(var(--y)*.78);width:calc(var(--w)*.79)}
       .grid{grid-template-columns:minmax(0,1fr);gap:40px;padding-bottom:20px}
-      .grid>a:nth-child(odd):not(.wide){transform:none}
+      .grid>.low{margin-top:0}
       .wide .cover{aspect-ratio:16/9}
       .rest a{grid-template-columns:84px minmax(0,1fr);gap:2px 16px}.rest img{width:84px;grid-row:span 2}.rest b{align-self:end}.rest span{align-self:start}
       .steps{grid-template-columns:minmax(0,1fr);gap:22px}
@@ -168,7 +174,7 @@
     }
     @media(prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
-      .cover img,.swipe,.bead{animation:none!important}
+      .cover img,.tw i::after,.swipe,.bead{animation:none!important}
       .cf img:not(:first-child),.sn .site{display:none}
       .strip{overflow-x:auto}.hold{display:none}
       .row img,.btn{transition:none}
@@ -209,7 +215,7 @@
         <div class="card" style="--x:1130px;--y:372px;--w:340px;--r:3deg"><img src="images/home/i-uplift.webp" width="1300" height="582" alt="Insider Uplift 2025 event identity" /></div>
         <div class="card" style="--x:1260px;--y:20px;--w:210px;--r:5deg"><img src="images/home/b-poster.webp" width="560" height="842" alt="Bangalore Craft Beer Crawl poster" /></div>
         <span class="tag" style="--x:1410px;--y:300px;--c:var(--pink)">Posters</span>
-        <img src="images/home/p-lighthouse.webp" width="248" height="302" style="--x:1520px;--y:64px;--w:188px;--r:-7deg" alt="Lighthouse stamp patch" />
+        <div class="card" style="--x:1510px;--y:74px;--w:220px;--r:-6deg"><img src="images/home/t-tiles.webp" width="440" height="440" alt="Geometric tile pattern from a Thoughtworks social card" /></div>
         <img src="images/home/p-diamond.webp" width="376" height="227" style="--x:1500px;--y:384px;--w:290px;--r:-5deg" alt="Retro San Diego badge" />
         <span class="tag" style="--x:1690px;--y:330px;--c:#c9ecd8">Event identity</span>
         <div class="card" style="--x:1770px;--y:46px;--w:270px;--r:3deg"><img src="images/home/s-square.webp" width="348" height="348" alt="SenseAI social post: Meet your procurement co-pilot" /></div>
@@ -240,12 +246,16 @@
         <div class="cover nl" style="--b:#0b1238"><div class="swipe"><img src="images/home/n-3.webp" width="720" height="720" alt="" /><img src="images/home/n-1.webp" width="720" height="720" alt="" /><img src="images/home/n-2.webp" width="720" height="720" alt="" /><img src="images/home/n-3.webp" width="720" height="720" alt="" /><img src="images/home/n-1.webp" width="720" height="720" alt="" /><img src="images/home/n-2.webp" width="720" height="720" alt="" /></div></div>
         <p class="cap"><b>Nile Secure</b>, a whitepaper campaign for an AI-powered network<span>Landing page, LinkedIn carousel, display ads, self-initiated</span></p>
       </a>
-      <a href="work/sensecloud.html">
+      <a class="low" href="work/sensecloud.html">
         <div class="cover sn" style="--b:linear-gradient(115deg,#00177f,#0570e4)">
           <div class="lock"><img src="images/home/s-word.webp" width="311" height="74" alt="" /><img class="burst" src="images/home/s-burst.webp" width="259" height="260" alt="" /></div>
           <img class="site" src="images/home/s-site.webp" width="1000" height="674" alt="" />
         </div>
         <p class="cap"><b>Sensecloud</b>, a friendly brand for an AI procurement agent<span>Logo, brand system, web</span></p>
+      </a>
+      <a class="wide" href="work/thoughtworks.html">
+        <div class="cover tw" style="--b:#003d4f"><i style="--p:0.00% 0%;--d:0.00s"></i><i style="--p:33.33% 0%;--d:0.80s"></i><i style="--p:66.67% 0%;--d:0.32s"></i><i style="--p:100.00% 0%;--d:1.12s"></i><i style="--p:0.00% 100%;--d:0.64s"></i><i style="--p:33.33% 100%;--d:0.16s"></i><i style="--p:66.67% 100%;--d:0.96s"></i><i style="--p:100.00% 100%;--d:0.48s"></i></div>
+        <p class="cap"><b>Thoughtworks</b>, campaigns before and after a rebrand I helped with<span>Rebrand, campaigns, social, events</span></p>
       </a>
       <a href="work/insider.html">
         <div class="cover in" style="--b:#f5f19c">
@@ -255,7 +265,7 @@
         </div>
         <p class="cap"><b>Insider</b>, a beauty growth guide and an event brand<span>Editorial, event identity, display ads</span></p>
       </a>
-      <a href="work/epsilon.html">
+      <a class="low" href="work/epsilon.html">
         <div class="cover cf" style="--b:#1a2990">
           <img src="images/home/e-hero.webp" style="--d:0s" alt="" />
           <img src="images/home/e-about.webp" style="--d:4s;object-fit:contain;background:#fff" alt="" />
@@ -265,9 +275,8 @@
       </a>
     </div>
     <details class="more">
-      <summary class="btn">See the other four projects</summary>
+      <summary class="btn">See the other three projects</summary>
       <ul class="rest">
-        <li><a href="work/thoughtworks.html"><img loading="lazy" src="images/thoughtworks.jpg" alt="" /><b>Thoughtworks</b><span>Campaigns across two brands, 2019 to 2023</span></a></li>
         <li><a href="work/semicab.html"><img loading="lazy" src="images/semicab.jpg" alt="" /><b>SemiCab</b><span>Logistics brand and narrative</span></a></li>
         <li><a href="work/bcc26.html"><img loading="lazy" src="images/bcc26.jpg" alt="" /><b>BCC’26</b><span>Festival campaign, self-initiated</span></a></li>
         <li><a href="work/gathers.html"><img loading="lazy" src="images/gathers.jpg" alt="" /><b>Gathers for Narvar</b><span>Event identity and patch bar</span></a></li>
