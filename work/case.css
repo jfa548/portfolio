@@ -70,4 +70,26 @@ section>p{max-width:62ch;margin-top:16px;font-size:18px;color:var(--mid)}
   .drift{gap:10px;padding:0 12px;border-radius:14px}.drift div:nth-child(3){display:none}
   .shot{border-radius:10px}
 }
+.hold{margin-top:14px;min-height:40px;padding:0 18px;font-size:15px}
+.still .drift img,.still .belt div,.still .burst{animation-play-state:paused}
+.first{margin-top:0}
+.belt{overflow:hidden;border-radius:20px;padding:clamp(24px,4vw,48px) 0}
+.belt div{display:flex;gap:clamp(18px,3vw,36px);width:max-content;animation:belt 60s linear infinite}
+.belt img{height:var(--h);width:auto;max-width:none;object-fit:contain}
+@keyframes belt{to{transform:translateX(calc(-50% - clamp(9px,1.5vw,18px)))}}
+.lockup{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.2vw,16px);aspect-ratio:16/8;border-radius:20px;background:linear-gradient(125deg,#00177f,#0570e4)}
+.lockup img{width:clamp(140px,28vw,311px)}.lockup .burst{width:clamp(38px,7.4vw,82px);animation:turn 24s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+.sheet{border-radius:12px;border:1px solid rgb(23 24 28/.12)}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,504px));justify-content:center;gap:24px;margin-top:36px;padding:clamp(20px,4vw,48px);border-radius:16px;background:var(--soft)}
+.poster{grid-column:1/-1;display:flex;justify-content:center;margin-top:18px;padding:clamp(20px,5vw,64px);border-radius:16px;background:var(--soft)}
+.poster .sheet{width:min(560px,100%)}.poster.big .sheet{width:min(680px,100%)}.poster.page .sheet{width:min(900px,100%)}
+section>.poster{margin-top:36px}
+.slots{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:24px;margin-top:18px;padding:clamp(20px,4vw,48px);border-radius:16px;background:var(--soft)}
+.slots .sq{width:min(600px,100%);flex:1 1 300px;max-width:600px}
+section>p.note,.wrap>p.note{margin-top:28px}
+@media(max-width:760px){.pages{gap:10px;padding:12px}.belt,.lockup{border-radius:14px}}
+@media(prefers-reduced-motion:reduce){.belt div,.lockup .burst{animation:none}.belt{overflow-x:auto}.hold{display:none}}
 @media(prefers-reduced-motion:reduce){.drift img{animation:none;transform:translateY(var(--from))}}
+section>p+.jr{margin-top:32px}
+.poster.wide .sheet{width:min(780px,100%)}
