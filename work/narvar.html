@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Narvar homepage redesign, by John Francis</title>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G3VJZ34CSN"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -9,142 +11,82 @@
     gtag('js', new Date());
     gtag('config', 'G-G3VJZ34CSN');
   </script>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Narvar homepage redesign — John Francis, Senior Brand Designer</title>
-<meta name="description" content="Redesigning the homepage of a post-purchase platform used by 1,500+ of the world&#x27;s leading retail brands." />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<meta property="og:title" content="Narvar — John Francis" />
-<meta property="og:description" content="Redesigning the homepage of a post-purchase platform used by 1,500+ of the world&#x27;s leading retail brands." />
-<meta property="og:image" content="https://jfa.design/images/work/narvar/hero.jpg" />
-<meta property="og:type" content="article" />
-<meta name="twitter:card" content="summary_large_image" />
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
-<script defer src="/_vercel/insights/script.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#fff;--bg-2:#f5f4f2;--bg-3:#eeede9;--text:#111110;--text-2:#6b6a66;--text-3:#757470;--border:rgba(0,0,0,.1);--border-2:rgba(0,0,0,.18);--radius:12px}
-@media (prefers-color-scheme:dark){:root{--bg:#111110;--bg-2:#1a1a18;--bg-3:#232320;--text:#f0efe9;--text-2:#8f8e89;--text-3:#8b8a85;--border:rgba(255,255,255,.1);--border-2:rgba(255,255,255,.18)}}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-.wrap,.prose,.figure,.full,section,article,main{opacity:1!important;visibility:visible!important;transform:none!important}
-nav{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 2.5rem;border-bottom:.5px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:50;backdrop-filter:blur(12px)}
-@media (max-width:520px){nav{padding:1.2rem 1.5rem;flex-wrap:wrap;gap:.75rem}.nav-links{gap:1.2rem!important;order:3;width:100%;justify-content:flex-start}.nav-links a{font-size:12px!important}}
-.logo{font-family:'DM Serif Display',serif;font-size:19px;letter-spacing:-.4px;color:var(--text);text-decoration:none}
-.logo em{font-style:italic;color:var(--text-2)}
-.nav-links{display:flex;gap:2rem;list-style:none}
-.nav-links a{font-size:13px;color:var(--text-2);text-decoration:none;transition:color .2s}
-.nav-links a:hover{color:var(--text)}
-.wrap{max-width:1000px;margin:0 auto;padding:0 2.5rem}
-.back{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.5px;color:var(--text-2);text-decoration:none;margin:2.5rem 0 0;text-transform:uppercase}
-.back:hover{color:var(--text)}
-.ch-eyebrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent,#888);margin:2.5rem 0 1rem;font-weight:500}
-.ch-title{font-family:'DM Serif Display',serif;font-size:clamp(40px,7vw,72px);line-height:1.02;letter-spacing:-2px;font-weight:400;margin-bottom:1.1rem}
-.ch-sub{font-size:19px;line-height:1.5;color:var(--text-2);max-width:620px;margin-bottom:2.2rem}
-.ch-meta{display:flex;flex-wrap:wrap;gap:0;border-top:.5px solid var(--border);border-bottom:.5px solid var(--border);margin-bottom:3rem}
-.ch-meta div{padding:1rem 2rem 1rem 0;margin-right:2rem}
-.ch-meta .ml{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-3);margin-bottom:5px}
-.ch-meta .mv{font-size:14px;font-weight:500}
-.figure{margin:0 0 1.5px;background:var(--bg-3)}
-.figure img{width:100%;display:block}
-.figure.hero{margin-bottom:2.5rem;border-radius:var(--radius);overflow:hidden}
-.cap{font-size:12px;color:var(--text-3);padding:.7rem 0 2rem;max-width:720px;line-height:1.5}
-.prose{max-width:680px;margin:0 auto 3rem;padding:0 2.5rem}
-.prose h2{font-family:'DM Serif Display',serif;font-size:27px;font-weight:400;letter-spacing:-.5px;margin-bottom:.9rem}
-.prose p{font-size:16px;line-height:1.8;color:var(--text-2)}
-.gal2{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;margin-bottom:1.5px}
-.gal3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5px;margin-bottom:1.5px}
-@media (max-width:640px){.gal2,.gal3{grid-template-columns:1fr}.ch-meta div{padding-right:1.2rem;margin-right:1.2rem}}
-.full{max-width:1000px;margin:0 auto 3rem;padding:0 2.5rem}
-.delv{display:flex;flex-wrap:wrap;gap:7px;margin-top:1rem}
-.pill{font-size:12px;padding:5px 13px;border-radius:999px;border:.5px solid var(--border-2);color:var(--text-2)}
-.ext{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:500;color:var(--text);text-decoration:none;border-bottom:1px solid var(--border-2);padding-bottom:3px;margin-top:1.8rem;transition:border-color .2s}
-.ext:hover{border-color:var(--text)}
-.nextp{border-top:.5px solid var(--border);margin-top:4rem}
-.nextp a{display:flex;justify-content:space-between;align-items:center;padding:2.5rem;max-width:1000px;margin:0 auto;text-decoration:none;color:var(--text)}
-.nextp .nl{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-3);margin-bottom:6px}
-.nextp .nt{font-family:'DM Serif Display',serif;font-size:30px;letter-spacing:-.5px}
-.nextp a:hover .nt{color:var(--text-2)}
-footer{padding:1.5rem 2.5rem;border-top:.5px solid var(--border);display:flex;justify-content:space-between;font-size:12px;color:var(--text-3);flex-wrap:wrap;gap:.5rem}
-::selection{background:var(--text);color:var(--bg)}
-:root{--accent:#2f6bff}
-.glance{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:.5px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:3rem}
-.glance > div{padding:1.15rem 1.4rem;border-right:.5px solid var(--border)}
-.glance > div:last-child{border-right:none}
-.glance .gv{font-family:'DM Serif Display',serif;font-size:21px;line-height:1.12;margin-bottom:4px}
-.glance .gl{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--text-3)}
-@media (max-width:640px){.glance{grid-template-columns:1fr}.glance > div{border-right:none;border-bottom:.5px solid var(--border)}.glance > div:last-child{border-bottom:none}}
-.pagenav{border-top:.5px solid var(--border);margin-top:4rem;display:grid;grid-template-columns:1fr 1fr}
-.pagenav a{padding:2.5rem;text-decoration:none;color:var(--text)}
-.pagenav .next{text-align:right;border-left:.5px solid var(--border)}
-.pagenav .nl{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-3);margin-bottom:6px}
-.pagenav .nt{font-family:'DM Serif Display',serif;font-size:26px;letter-spacing:-.5px}
-.pagenav a:hover .nt{color:var(--text-2)}
-@media (max-width:560px){.pagenav{grid-template-columns:1fr}.pagenav .next{text-align:left;border-left:none;border-top:.5px solid var(--border)}}
-
-html.reveal-on .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
-html.reveal-on .reveal.is-visible{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html.reveal-on .reveal{opacity:1!important;transform:none!important;transition:none!important}}
-.pagenav a .nt{transition:color .2s ease,transform .25s cubic-bezier(.22,.61,.36,1)}
-.pagenav .next:hover .nt{transform:translateX(5px)}
-.pagenav a:not(.next):hover .nt{transform:translateX(-5px)}
-</style>
+  <meta name="description" content="Redesigning the homepage of a post-purchase platform used by 1,500+ retail brands: hero, platform diagram, proof and a build-ready system." />
+  <link rel="canonical" href="https://jfa.design/work/narvar.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:title" content="Narvar homepage redesign, by John Francis" />
+  <meta property="og:description" content="Redesigning the homepage of a post-purchase platform used by 1,500+ retail brands." />
+  <meta property="og:image" content="https://jfa.design/images/work/narvar/hero.jpg" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="case.css" />
 </head>
 <body>
-<nav>
-  <a href="/" class="logo">John <em>Francis</em></a>
-  <ul class="nav-links">
-    <li><a href="/#work">Work</a></li>
-    <li><a href="/#about">About</a></li>
-    <li><a href="/#contact">Contact</a></li>
-    <li><a href="/John-Francis-Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
-    <li><a href="https://www.linkedin.com/in/john-francis-amalanathan-18835847/" target="_blank" rel="noopener">LinkedIn</a></li>
-  </ul>
-</nav>
-<div class="wrap">
-  <a href="/#work" class="back">&larr; All work</a>
-  <div class="ch-eyebrow">Ecommerce · Website Redesign</div>
-  <h1 class="ch-title">Narvar</h1>
-  <p class="ch-sub">Turning a sprawling, multi-product story into a homepage that enterprise retail buyers can scan in seconds.</p>
-  <div class="ch-meta"><div><div class="ml">Role</div><div class="mv">Senior Designer</div></div><div><div class="ml">Client</div><div class="mv">Narvar</div></div><div><div class="ml">Year</div><div class="mv">2024–25</div></div><div><div class="ml">Type</div><div class="mv">Website Redesign</div></div></div>
-  <div class="glance reveal"><div><div class="gv">Full homepage</div><div class="gl">end-to-end redesign</div></div><div><div class="gv">Build-ready system</div><div class="gl">handed off in Figma</div></div><div><div class="gv">1,500+ retail brands</div><div class="gl">the audience</div></div></div>
-</div>
-<div class="full reveal"><figure class="figure hero"><img src="../images/work/narvar/hero.jpg" alt="Narvar homepage redesign showcasing dark, enterprise-grade interface with AI-driven platform visualization and retail brand logos" /></figure></div>
-<section class="prose reveal"><h2>The brief</h2><p>Narvar runs the post-purchase experience (tracking, returns, personalisation) for 1,500+ retail brands. The homepage had to explain an AI-driven platform, prove its scale and win over enterprise buyers, all at once. Every team wanted its product near the top. Without a clear order, the page would say everything and land nothing.</p></section>
-<section class="prose reveal"><h2>What I did</h2><p>Redesigned the full homepage end to end, from hero to closing call to action. Set up the page's dark, enterprise-grade visual system: type, spacing and a restrained accent palette. Designed the cinematic AI-led hero, the radial platform diagram, the retail logo wall, the "reward loyalty, reduce risk" value grid, the network stats, the retailer proof wall, the security and press sections, and the closing CTA. Delivered it as a build-ready, responsive system with a reusable hero, platform diagram, stats module and testimonials grid.</p></section>
-<section class="prose reveal"><h2>Key decisions</h2><p><strong>1. One promise in the hero, not a feature list.</strong><br>Buyers decide in seconds whether to keep scrolling. A single, clear promise above the fold gives them a reason to, and pushes the detail into the sections below.</p><p><strong>2. The platform as a network, not a list.</strong><br>Narvar's products (personalisation, fraud prevention, reverse logistics and more) read as clutter when they're stacked. A radial diagram shows them as one connected platform, so the breadth looks like strength instead of noise.</p><p><strong>3. Credibility first, then hard proof.</strong><br>The logo wall sits right under the hero so trust is earned straight away. The page then moves into numbers and retailer stories, taking buyers from promise to proof in a fixed reading order.</p></section>
-<section class="prose reveal"><h2>The full homepage</h2><p>Here it is end to end — the AI-led hero and radial platform diagram, the retail logo wall, the "reward loyalty, reduce risk" value grid, the network stats, the retailer proof wall, enterprise-grade security, press coverage and the closing call to action — one continuous, build-ready flow.</p></section>
-<div class="full reveal"><figure class="figure"><img loading="lazy" src="../images/work/narvar/homepage.jpg" alt="The full Narvar homepage, top to bottom." /></figure><div class=cap>The complete homepage redesign, top to bottom. <em>Note:</em> The 60% / 25% / 89% (and 1,000+, 42 billion, 90%) figures shown in the mockup are Narvar's own platform statistics, not results of this project.</div></div>
-<section class="prose reveal"><h2>Result</h2><p>The homepage now has a clear reading order and an enterprise feel that matches Narvar's standing. Its components and visual language scale across the rest of the marketing site.</p></section>
-<div class="prose reveal">
-  <h2>Deliverables</h2>
-  <div class="delv"><span class="pill">Homepage Design</span><span class="pill">Hero &amp; Platform Diagram</span><span class="pill">Stats Module</span><span class="pill">Testimonials Grid</span><span class="pill">Responsive Layout</span></div>
-  <a class="ext" href="https://www.figma.com/design/eybUNE1qSa9kAVjgjqmXBB/Narvar-Homepage-Redesign" target="_blank" rel="noopener">View in Figma &rarr;</a>
-</div>
-<nav class="pagenav reveal">
-  <a class="prev" href="nile.html"><div class="nl">&larr; Previous</div><div class="nt">Nile Secure</div></a>
-  <a class="next" href="insider.html"><div class="nl">Next &rarr;</div><div class="nt">Insider</div></a>
-</nav>
-<section style="padding:3rem 2.5rem 2rem;border-top:.5px solid var(--border);max-width:1000px;margin:0 auto">
-  <div style="max-width:680px;margin:0 auto;text-align:center">
-    <h2 style="font-family:'DM Serif Display',serif;font-size:28px;font-weight:400;letter-spacing:-.5px;margin-bottom:.8rem">Let's work together</h2>
-    <p style="font-size:14px;color:var(--text-2);margin-bottom:1.5rem">Open to opportunities — full-time, freelance and fractional work.</p>
-    <a href="mailto:johnfrancisa548@gmail.com" style="font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;padding:12px 28px;background:var(--text);color:var(--bg);border:none;border-radius:999px;text-decoration:none;display:inline-block;transition:opacity .2s">Get in touch &rarr;</a>
+<a class="skip" href="#main">Skip to the work</a>
+<header class="bar wrap" id="top">
+  <a class="who" href="/"><img src="../images/home/avatar.webp" width="38" height="38" alt="" />John Francis</a>
+  <nav aria-label="Main">
+    <a class="keep" href="/#work">Work</a>
+    <a href="/#about">About</a>
+    <a href="/John-Francis-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <a class="mail" href="mailto:johnfrancisa548@gmail.com">Email me</a>
+  </nav>
+</header>
+<main id="main" style="--brand:#1b1c9c">
+  <div class="wrap top">
+    <h1>Narvar</h1>
+    <p class="sub">A sprawling, multi-product story, turned into a homepage buyers can scan in seconds.</p>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Senior Designer</dd></div>
+      <div><dt>When</dt><dd>2024 to 2025</dd></div>
+      <div><dt>Work</dt><dd>Homepage design, visual system, Figma handoff</dd></div>
+    </dl>
+    <div class="drift" role="img" aria-label="Three views of the redesigned Narvar homepage: the hero and platform diagram, the network numbers, and retailer stories"><div><img style="--from:0%;--to:-14%" src="../images/home/narvar-page.webp" width="1000" height="5186" alt="" /></div><div><img style="--from:-49%;--to:-36%" src="../images/home/narvar-page.webp" width="1000" height="5186" alt="" /></div><div><img style="--from:-24%;--to:-36%" src="../images/home/narvar-page.webp" width="1000" height="5186" alt="" /></div></div>
   </div>
-</section>
-<footer><span>&copy; 2026 John Francis</span><span>Bangalore, India &nbsp;·&nbsp; <a href="mailto:johnfrancisa548@gmail.com" style="color:inherit;text-decoration:none">johnfrancisa548@gmail.com</a> &nbsp;·&nbsp; <a href="/John-Francis-Resume.pdf" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Resume</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/john-francis-amalanathan-18835847/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">LinkedIn</a></span></footer>
-<script>
-(function(){var r=document.documentElement;
-if(!('IntersectionObserver' in window))return;
-if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-r.classList.add('reveal-on');
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:0.08});
-function start(){document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();
-</script>
+
+  <section class="wrap">
+    <h2>Everyone wanted the top of the page</h2>
+    <p>Narvar runs what happens after you buy, from tracking to returns, for 1,500+ retail brands. The homepage had to explain an AI-driven platform, prove its scale and win over enterprise buyers, while every team wanted its product near the top. Without a clear order, it would say everything and land nothing.</p>
+
+    <div class="step">
+      <h3>One promise in the hero, not a feature list</h3>
+      <p>Buyers decide in seconds whether to keep scrolling. One clear promise gives them a reason to, and the detail moves into the sections below.</p>
+      <img class="shot" src="../images/work/narvar/promise.webp" width="1440" height="580" loading="lazy" alt="Narvar hero: Intelligent Personalization Beyond Buy, with one button to request a demo" />
+    </div>
+    <div class="step">
+      <h3>The platform as a network</h3>
+      <p>Stacked in a list, Narvar’s products read as clutter. A radial diagram shows them as one connected platform, so the breadth looks like strength.</p>
+      <img class="shot" src="../images/work/narvar/platform.webp" width="1440" height="912" loading="lazy" alt="Radial diagram with the IRIS neural network at its centre and Narvar products arranged in rings around it" />
+    </div>
+    <div class="step">
+      <h3>Credibility first, then hard proof</h3>
+      <p>The logo wall sits right under the hero, so trust comes early. Numbers and retailer stories follow, taking buyers from promise to proof.</p>
+      <div class="jr"><img style="--a:1.920" src="../images/work/narvar/network.webp" width="1440" height="750" loading="lazy" alt="Network section with three large numbers above partner logos" /><img style="--a:1.297" src="../images/work/narvar/proof.webp" width="1440" height="1110" loading="lazy" alt="Success stories grid mixing retailer portraits, quotes and results" /></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>What I handed over</h2>
+    <div class="parts">
+      <div><h3>A full homepage</h3><p>Designed end to end, from the hero to the closing call to action.</p></div>
+      <div><h3>A visual system</h3><p>Dark and enterprise-grade, with set type, spacing and a restrained accent palette.</p></div>
+      <div><h3>Reusable parts</h3><p>Hero, platform diagram, stats and testimonials, responsive and ready to build. The same parts can carry the rest of the marketing site.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>The whole page, top to bottom</h2>
+    <p class="note">The figures in the design are Narvar’s own platform statistics, not results of this project.</p>
+    <img class="shot" style="margin-top:32px" src="../images/work/narvar/homepage.jpg" width="1440" height="7468" loading="lazy" alt="The complete Narvar homepage redesign" />
+  </section>
+
+  <div class="bye" id="contact">
+    <h2>Got a story that’s hard to explain?</h2>
+    <p>johnfrancisa548@gmail.com</p>
+    <div class="acts"><a class="btn" href="mailto:johnfrancisa548@gmail.com">Email me</a><a class="btn" href="https://www.figma.com/design/eybUNE1qSa9kAVjgjqmXBB/Narvar-Homepage-Redesign" target="_blank" rel="noopener">See it in Figma</a><a class="btn" href="/work/insider.html">Next: Insider</a></div>
+  </div>
+</main>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
