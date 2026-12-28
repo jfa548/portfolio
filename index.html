@@ -142,20 +142,17 @@
     /* loom */
     .how{padding-top:clamp(96px,12vw,160px)}
     h2{font-size:clamp(34px,5.2vw,60px);line-height:1.05;font-weight:700;letter-spacing:-.035em;text-align:center;text-wrap:balance}
-    #loom{position:relative;left:50%;width:min(1240px,100vw - 40px);height:580px;margin-top:44px;transform:translateX(-50%);border-radius:28px;overflow:hidden;color:#fff;background:#0a0b10 radial-gradient(circle,#23252e 1.2px,transparent 1.6px) 0 0/30px 30px}
+    #loom{position:relative;left:50%;width:min(1240px,100vw - 40px);height:540px;margin-top:48px;transform:translateX(-50%);border-radius:24px;overflow:hidden;color:#fff;background:#0c0d12}
     #loom canvas{position:absolute;inset:0;width:100%;height:100%}
-    #loom>span,#loom .out{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);white-space:nowrap}
-    #loom .gate{font-size:22px;font-weight:700}
-    #loom .ask{padding:7px 14px;border-radius:9px;background:#24262f;border:1px solid #3d404c;color:#d5d8e0;font-size:15px;font-weight:500;rotate:var(--r)}
-    #loom .out{display:flex;align-items:center;transform:translateY(-50%);font-size:17px;font-weight:700;color:#0a0b10}
-    #loom .out img{width:118px;height:86px;object-fit:cover;border-radius:12px;border:3px solid var(--c);background:#fff}
-    #loom .out img.p{object-fit:contain;padding:5px}
-    #loom .out b{margin-left:-6px;padding:9px 14px;border-radius:0 10px 10px 0;background:var(--c)}
-    #loom.v{height:840px;border-radius:22px}
-    #loom.v .out{flex-direction:column;transform:translateX(-50%);font-size:13px}
-    #loom.v .out img{width:78px;height:70px}
-    #loom.v .out b{margin:-5px 0 0;padding:6px 8px;border-radius:0 0 8px 8px;font-size:13px}
-    #loom.v .ask{font-size:13px;padding:5px 10px}
+    #loom>span,#loom .out{position:absolute;left:var(--x);top:var(--y);white-space:nowrap}
+    #loom>span{transform:translateX(-50%);font-size:16px;font-weight:500;color:#c9ccd6;background:#0c0d12;padding:0 10px}
+    #loom .out{display:flex;align-items:center;gap:18px;transform:translateY(-50%);font-size:17px;font-weight:500}
+    #loom .out img{width:120px;height:80px;object-fit:cover;border-radius:8px}
+    #loom .out img.p{object-fit:contain}
+    #loom.v{height:760px;border-radius:20px}
+    #loom.v>span{transform:translateY(-50%);font-size:15px}
+    #loom.v .out{flex-direction:column;gap:10px;transform:translateX(-50%);font-size:14px}
+    #loom.v .out img{width:72px;height:60px;border-radius:6px}
     .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:36px}
     .steps b{display:block;font-size:21px;font-weight:700}
     .steps p{color:var(--mid);margin-top:4px}
@@ -299,7 +296,7 @@
 
   <section class="how wrap" id="how">
     <h2>Tangled brief in, finished work out</h2>
-    <div id="loom" role="img" aria-label="A tangle of loose threads reaches a glowing gate marked AI and opens into twelve straight options. A second gate marked Craft keeps four, and they widen into bright ribbons carrying a website, a campaign, an event identity and an editorial piece."></div>
+    <div id="loom" role="img" aria-label="Fine threads drift loosely, settle into even lines at AI, and gather at craft into four strands that lead to a website, a campaign, an event identity and an editorial piece."></div>
     <div class="steps">
       <div><b>Brief</b><p>I untangle it first: who it’s for, what has to change, and what can be left out.</p></div>
       <div><b>AI + craft</b><p>AI opens up many directions fast. I choose, redraw and refine by hand until one is right.</p></div>
@@ -354,83 +351,68 @@
   }
   hold.onclick = () => { still = !still; document.body.classList.toggle('still', still); hold.textContent = still ? 'Play motion' : 'Pause motion'; };
 
-  // workflow: a tangle meets AI, opens into twelve options, and craft keeps four that grow into ribbons
+  // workflow: loose threads settle into even lines at AI, then craft gathers a few into four strands
   // u runs along the flow and k across it, so the same drawing runs sideways on wide screens and downwards on phones
   const box = document.getElementById('loom');
   const works = [
-    { c: '#39b3ea', n: 'Website', i: 'narvar-top', at: 1 },
-    { c: '#ff7448', n: 'Campaign', i: 'e-square', at: 4 },
-    { c: '#3fc184', n: 'Event identity', short: 'Event', i: 'p-sunset', p: 1, at: 7 },
-    { c: '#ffcf45', n: 'Editorial', i: 'i-page1', at: 10 }];
-  const asks = [['Make it pop', .07, .2, -6], ['Who is it for?', .2, .84, 4], ['Due Friday', .25, .14, 5], ['Five opinions', .08, .7, -4]];
-  let AI = .4, CRAFT = .6, END = .8;
-  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const lane = i => .19 + i * .62 / 11, exit = i => .14 + i * .24;
-  const knots = Array.from({ length: 36 }, (_, i) => ({
-    end: i % 12, own: i < 12 ? works.find(w => w.at === i) : null,
-    p: Array.from({ length: 6 }, (_, n) => [n ? .02 + rnd() * .32 : -.04, .07 + rnd() * .86, rnd() * 6.283])
-  })).sort((a, b) => !!a.own - !!b.own);
-  box.innerHTML = '<canvas aria-hidden="true"></canvas>' + asks.map(() => '<span class="ask"></span>').join('') + '<span class="gate">AI</span><span class="gate">Craft</span>' +
-    works.map(t => `<div class="out" style="--c:${t.c}"><img class="${t.p ? 'p' : ''}" src="images/home/${t.i}.webp" alt=""><b></b></div>`).join('');
+    { c: '#6cc4ee', n: 'Website', i: 'narvar-top' },
+    { c: '#ff9a7a', n: 'Campaign', i: 'e-square' },
+    { c: '#7fd3a8', n: 'Event identity', short: 'Event', i: 'p-sunset', p: 1 },
+    { c: '#f5d77c', n: 'Editorial', i: 'i-page1' }];
+  const COUNT = 44, EACH = COUNT / 4;
+  let AI = .4, CRAFT = .6, END = .78;
+  box.innerHTML = '<canvas aria-hidden="true"></canvas><span>AI</span><span>Craft</span>' +
+    works.map(t => `<div class="out"><img class="${t.p ? 'p' : ''}" src="images/home/${t.i}.webp" alt=""><b style="font-weight:inherit"></b></div>`).join('');
   const cv = box.firstChild, g = cv.getContext('2d');
   let W = 0, H = 0, v = false, clock = 0, seenLoom = false, lastLoom = 0;
   const at = (u, k) => v ? [k * W, u * H] : [u * W, k * H];
   const put = (el, u, k) => { const [x, y] = at(u, k); el.style.setProperty('--x', x + 'px'); el.style.setProperty('--y', y + 'px'); };
-  const curve = p => {
-    g.beginPath(); g.moveTo(...p[0]);
-    for (let n = 0; n < p.length - 1; n++) {
-      const a = p[n - 1] || p[n], b = p[n], c = p[n + 1], e = p[n + 2] || c;
-      g.bezierCurveTo(b[0] + (c[0] - a[0]) / 4.4, b[1] + (c[1] - a[1]) / 4.4, c[0] - (e[0] - b[0]) / 4.4, c[1] - (e[1] - b[1]) / 4.4, c[0], c[1]);
+  const ease = f => f * f * (3 - 2 * f);
+  const even = i => .2 + .6 * i / (COUNT - 1), exit = n => .155 + n * .23;
+  const place = (i, u, t) => {
+    const n = Math.floor(i / EACH), local = (i % EACH) / (EACH - 1) - .5, s = i / (COUNT - 1), flip = i % 2 ? 1 : -1;
+    const knot = .5 + (exit(n) - .5) * .8;
+    if (u < AI) {
+      const f = u / AI, loose = Math.pow(1 - f, 1.5);
+      return even(i) + loose * (flip * .3 * Math.sin(f * 5.2 + s * 2.4 + t * .22) + .1 * Math.sin(f * 9 - s * 3.4 * flip - t * .17) + (.5 - even(i)) * .45);
     }
+    if (u < CRAFT) return even(i) + (knot + local * .012 - even(i)) * ease((u - AI) / (CRAFT - AI));
+    const f = ease(Math.min(1, (u - CRAFT) / (END - CRAFT)));
+    return knot + (exit(n) - knot) * f + local * (.012 + .075 * f);
   };
-  const line = (a, b) => { g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); };
-  const dot = (p, r) => { g.beginPath(); g.arc(p[0], p[1], r, 0, 7); g.fill(); };
-  const gate = (u, c, light) => {
-    const [x, y] = at(u, .12), [x2, y2] = at(u, .88), t = v ? 13 : 16;
-    g.save(); g.lineCap = 'round';
-    g.shadowColor = c; g.shadowBlur = 46; g.strokeStyle = c; g.lineWidth = t; line([x, y], [x2, y2]); line([x, y], [x2, y2]);
-    g.shadowBlur = 0; g.strokeStyle = light; g.lineWidth = t * .36; line([x, y], [x2, y2]); g.restore();
+  const fade = (c, kept) => {
+    const q = g.createLinearGradient(0, 0, ...(v ? [0, H] : [W, 0])), pale = 'rgb(222 226 238/';
+    q.addColorStop(0, pale + '.12)'); q.addColorStop(AI * .3, pale + '.5)'); q.addColorStop(AI, pale + '.6)');
+    if (kept) { q.addColorStop(AI + (CRAFT - AI) * .75, c); q.addColorStop(1, c); }
+    else { q.addColorStop(AI + (CRAFT - AI) * .8, pale + '0)'); q.addColorStop(1, pale + '0)'); }
+    return q;
   };
   const weave = () => {
-    const r = Math.min(2, devicePixelRatio || 1), t = clock, m = v ? .62 : 1;
-    g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = 'round'; g.lineJoin = 'round';
-    for (const q of knots) {
-      const p = q.p.map(([u, k, f]) => at((u + Math.sin(t * .5 + f) * .014) * AI / .4, k + Math.cos(t * .42 + f * 2) * .03));
-      p.push(at(AI, lane(q.end))); curve(p);
-      g.strokeStyle = q.own ? q.own.c : 'rgb(226 230 240/.42)'; g.lineWidth = q.own ? 3.2 * m : 1.1; g.stroke();
+    const r = Math.min(2, devicePixelRatio || 1);
+    g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = 'round'; g.lineWidth = v ? .8 : 1;
+    const loose = fade('', false);
+    for (let i = 0; i < COUNT; i++) {
+      const kept = i % EACH % 2 === 1, last = kept ? END + (!v && works[Math.floor(i / EACH)].p ? 44 / W : .02) : CRAFT, steps = 110;
+      g.strokeStyle = kept ? fade(works[Math.floor(i / EACH)].c, true) : loose;
+      g.beginPath();
+      for (let j = 0; j <= steps; j++) { const u = last * j / steps; g[j ? 'lineTo' : 'moveTo'](...at(u, place(i, u, clock))); }
+      g.stroke();
     }
-    // twelve options between the gates; eight stop at craft
-    for (let i = 0; i < 12; i++) {
-      const w = works.find(x => x.at === i), stop = w ? CRAFT : AI + (CRAFT - AI) * (.35 + (i * 7 % 5) * .105);
-      g.strokeStyle = w ? w.c : 'rgb(226 230 240/.42)'; g.lineWidth = w ? 3.2 * m : 1.3;
-      line(at(AI, lane(i)), at(stop, lane(i)));
-      g.fillStyle = w ? w.c : '#8d92a1'; if (!w) dot(at(stop, lane(i)), 3.6 * m);
-      const f = (t * .22 + i * .37) % 1; g.fillStyle = '#fff'; dot(at(AI + (stop - AI) * f, lane(i)), (w ? 3.4 : 2) * m);
-    }
-    // ribbons
-    works.forEach((w, i) => {
-      const from = lane(w.at), to = exit(i), n = 44, up = [], down = [], mid = [], full = v ? 15 : 23;
-      for (let j = 0; j <= n; j++) {
-        const f = j / n, e = f * f * (3 - 2 * f), [x, y] = at(CRAFT + (END + .02 - CRAFT) * f, from + (to - from) * e), h = 2 + full * e;
-        mid.push([x, y]); up.push(v ? [x - h, y] : [x, y - h]); down.unshift(v ? [x + h, y] : [x, y + h]);
-      }
-      g.fillStyle = w.c; g.beginPath(); [...up, ...down].forEach((p, j) => j ? g.lineTo(...p) : g.moveTo(...p)); g.fill();
-      g.strokeStyle = 'rgb(10 11 16/.5)'; g.lineWidth = 1.2; g.beginPath(); mid.forEach((p, j) => j ? g.lineTo(...p) : g.moveTo(...p)); g.stroke();
-      g.save(); g.lineWidth = v ? 4 : 6; g.lineCap = 'butt'; g.setLineDash(v ? [14, 26, 5, 30] : [30, 44, 10, 56]); g.lineDashOffset = -t * (v ? 26 : 46) - i * 37;
-      g.strokeStyle = 'rgb(255 255 255/.85)'; g.beginPath(); mid.slice(12).forEach((p, j) => j ? g.lineTo(...p) : g.moveTo(...p)); g.stroke(); g.restore();
+    g.strokeStyle = 'rgb(255 255 255/.34)'; g.lineWidth = 1;
+    for (const u of [AI, CRAFT]) { g.beginPath(); g.moveTo(...at(u, .13)); g.lineTo(...at(u, .87)); g.stroke(); }
+    // one point of light travels along each strand
+    works.forEach((w, n) => {
+      const f = (clock * .07 + n * .27) % 1, u = AI + (END - AI) * f, [x, y] = at(u, place(n * EACH + 5, u, clock));
+      g.globalAlpha = Math.sin(f * Math.PI); g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, 2.4, 0, 7); g.fill(); g.globalAlpha = 1;
     });
-    gate(AI, '#3d8bff', '#e4f0ff'); gate(CRAFT, '#ff5f7e', '#ffe9ed');
-    for (let i = 0; i < 12; i++) { g.fillStyle = '#fff'; dot(at(AI, lane(i)), 3 * m); }
-    for (const w of works) { g.fillStyle = '#fff'; dot(at(CRAFT, lane(w.at)), 5.5 * m); }
   };
   const loom = () => {
     const w = box.clientWidth; if (!w) return;
     v = w < 760; box.classList.toggle('v', v); W = w; H = box.clientHeight;
-    END = v ? .87 : Math.min(.8, 1 - 262 / W); CRAFT = v ? .64 : END * .75; AI = v ? .43 : END * .5;
+    END = v ? .82 : Math.min(.77, 1 - 284 / W); CRAFT = v ? .6 : END * .76; AI = v ? .4 : END * .52;
     const r = Math.min(2, devicePixelRatio || 1); cv.width = W * r; cv.height = H * r;
-    box.querySelectorAll('.ask').forEach((el, i) => { const [txt, u, k, tilt] = asks[i]; el.textContent = txt; put(el, (v ? u + .02 : u + .01) * AI / .4, v ? (k < .5 ? k + .1 : k) : k); el.style.setProperty('--r', tilt + 'deg'); });
-    const [ai, craft] = box.querySelectorAll('.gate'); put(ai, v ? AI - .03 : AI, v ? .07 : .055); put(craft, v ? CRAFT - .03 : CRAFT, v ? .1 : .055);
-    box.querySelectorAll('.out').forEach((el, i) => { put(el, END, exit(i)); el.lastChild.textContent = v && works[i].short || works[i].n; });
+    box.querySelectorAll('span').forEach((el, i) => put(el, i ? CRAFT : AI, v ? .02 : .07));
+    box.querySelectorAll('.out').forEach((el, i) => { put(el, v ? END + .02 : END + 16 / W, exit(i)); el.lastChild.textContent = v && works[i].short || works[i].n; });
     weave();
   };
   loom(); new ResizeObserver(loom).observe(box);
