@@ -142,17 +142,15 @@
     /* loom */
     .how{padding-top:clamp(96px,12vw,160px)}
     h2{font-size:clamp(34px,5.2vw,60px);line-height:1.05;font-weight:700;letter-spacing:-.035em;text-align:center;text-wrap:balance}
-    #loom{position:relative;left:50%;width:min(1240px,100vw - 40px);height:540px;margin-top:48px;transform:translateX(-50%);border-radius:24px;overflow:hidden;color:#fff;background:#0c0d12}
-    #loom canvas{position:absolute;inset:0;width:100%;height:100%}
-    #loom>span,#loom .out{position:absolute;left:var(--x);top:var(--y);white-space:nowrap}
-    #loom>span{transform:translateX(-50%);font-size:16px;font-weight:500;color:#c9ccd6;background:#0c0d12;padding:0 10px}
-    #loom .out{display:flex;align-items:center;gap:18px;transform:translateY(-50%);font-size:17px;font-weight:500}
-    #loom .out img{width:120px;height:80px;object-fit:cover;border-radius:8px}
-    #loom .out img.p{object-fit:contain}
-    #loom.v{height:760px;border-radius:20px}
-    #loom.v>span{transform:translateY(-50%);font-size:15px}
-    #loom.v .out{flex-direction:column;gap:10px;transform:translateX(-50%);font-size:14px}
-    #loom.v .out img{width:72px;height:60px;border-radius:6px}
+    #loom{position:relative;margin-top:44px}
+    #loom svg{display:block;width:100%}
+    #loom .out{position:absolute;display:flex;align-items:center;gap:14px;font-weight:600;transform:translateY(-50%)}
+    #loom .out img{width:104px;height:72px;object-fit:cover;border-radius:10px;box-shadow:0 0 0 1px rgb(23 24 28/.08)}
+    #loom .out img.p{object-fit:contain;box-shadow:none}
+    #loom.v .out{flex-direction:column;gap:8px;transform:translateX(-50%);font-size:14px}
+    #loom.v .out img{width:70px;height:54px}
+    .bead{animation:bead var(--s) var(--d) linear infinite;offset-rotate:0deg}
+    @keyframes bead{0%{offset-distance:0%}100%{offset-distance:100%}}
     .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:36px}
     .steps b{display:block;font-size:21px;font-weight:700}
     .steps p{color:var(--mid);margin-top:4px}
@@ -170,7 +168,7 @@
     footer a{display:inline-block;padding:4px 0;margin-left:20px}
     footer a:first-child{margin-left:0}
 
-    .still .cover img,.still .tw i::after,.still .swipe{animation-play-state:paused}
+    .still .cover img,.still .tw i::after,.still .swipe,.still .bead{animation-play-state:paused}
     @media(max-width:760px){
       .bar nav a:not(.mail):not(.keep){display:none}
       .strip,.set{height:470px}.set{width:2020px}
@@ -184,7 +182,7 @@
     }
     @media(prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
-      .cover img,.tw i::after,.swipe{animation:none!important}
+      .cover img,.tw i::after,.swipe,.bead{animation:none!important}
       .cf img:not(:first-child),.sn .site{display:none}
       .strip{overflow-x:auto}.hold{display:none}
       .row img,.btn,.warp svg{transition:none}.fly .rest{animation:none}
@@ -296,7 +294,7 @@
 
   <section class="how wrap" id="how">
     <h2>Tangled brief in, finished work out</h2>
-    <div id="loom" role="img" aria-label="Fine threads drift loosely, settle into even lines at AI, and gather at craft into four strands that lead to a website, a campaign, an event identity and an editorial piece."></div>
+    <div id="loom" role="img" aria-label="Four tangled threads enter on one side, pass through AI and then craft, and come out straight as a website, campaign, event identity and editorial."></div>
     <div class="steps">
       <div><b>Brief</b><p>I untangle it first: who it’s for, what has to change, and what can be left out.</p></div>
       <div><b>AI + craft</b><p>AI opens up many directions fast. I choose, redraw and refine by hand until one is right.</p></div>
@@ -351,79 +349,45 @@
   }
   hold.onclick = () => { still = !still; document.body.classList.toggle('still', still); hold.textContent = still ? 'Play motion' : 'Pause motion'; };
 
-  // workflow: loose threads settle into even lines at AI, then craft gathers a few into four strands
-  // u runs along the flow and k across it, so the same drawing runs sideways on wide screens and downwards on phones
+  // loom diagram, drawn at real pixel size: across on wide screens, downwards on phones
   const box = document.getElementById('loom');
-  const works = [
-    { c: '#6cc4ee', n: 'Website', i: 'narvar-top' },
-    { c: '#ff9a7a', n: 'Campaign', i: 'e-square' },
-    { c: '#7fd3a8', n: 'Event identity', short: 'Event', i: 'p-sunset', p: 1 },
-    { c: '#f5d77c', n: 'Editorial', i: 'i-page1' }];
-  const COUNT = 44, EACH = COUNT / 4;
-  let AI = .4, CRAFT = .6, END = .78;
-  box.innerHTML = '<canvas aria-hidden="true"></canvas><span>AI</span><span>Craft</span>' +
-    works.map(t => `<div class="out"><img class="${t.p ? 'p' : ''}" src="images/home/${t.i}.webp" alt=""><b style="font-weight:inherit"></b></div>`).join('');
-  const cv = box.firstChild, g = cv.getContext('2d');
-  let W = 0, H = 0, v = false, clock = 0, seenLoom = false, lastLoom = 0;
-  const at = (u, k) => v ? [k * W, u * H] : [u * W, k * H];
-  const put = (el, u, k) => { const [x, y] = at(u, k); el.style.setProperty('--x', x + 'px'); el.style.setProperty('--y', y + 'px'); };
-  const ease = f => f * f * (3 - 2 * f);
-  const even = i => .2 + .6 * i / (COUNT - 1), exit = n => .155 + n * .23;
-  const place = (i, u, t) => {
-    const n = Math.floor(i / EACH), local = (i % EACH) / (EACH - 1) - .5, s = i / (COUNT - 1), flip = i % 2 ? 1 : -1;
-    const knot = .5 + (exit(n) - .5) * .8;
-    if (u < AI) {
-      const f = u / AI, loose = Math.pow(1 - f, 1.5);
-      return even(i) + loose * (flip * .3 * Math.sin(f * 5.2 + s * 2.4 + t * .22) + .1 * Math.sin(f * 9 - s * 3.4 * flip - t * .17) + (.5 - even(i)) * .45);
-    }
-    if (u < CRAFT) return even(i) + (knot + local * .012 - even(i)) * ease((u - AI) / (CRAFT - AI));
-    const f = ease(Math.min(1, (u - CRAFT) / (END - CRAFT)));
-    return knot + (exit(n) - knot) * f + local * (.012 + .075 * f);
-  };
-  const fade = (c, kept) => {
-    const q = g.createLinearGradient(0, 0, ...(v ? [0, H] : [W, 0])), pale = 'rgb(222 226 238/';
-    q.addColorStop(0, pale + '.12)'); q.addColorStop(AI * .3, pale + '.5)'); q.addColorStop(AI, pale + '.6)');
-    if (kept) { q.addColorStop(AI + (CRAFT - AI) * .75, c); q.addColorStop(1, c); }
-    else { q.addColorStop(AI + (CRAFT - AI) * .8, pale + '0)'); q.addColorStop(1, pale + '0)'); }
-    return q;
-  };
-  const weave = () => {
-    const r = Math.min(2, devicePixelRatio || 1);
-    g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = 'round'; g.lineWidth = v ? .8 : 1;
-    const loose = fade('', false);
-    for (let i = 0; i < COUNT; i++) {
-      const kept = i % EACH % 2 === 1, last = kept ? END + (!v && works[Math.floor(i / EACH)].p ? 44 / W : .02) : CRAFT, steps = 110;
-      g.strokeStyle = kept ? fade(works[Math.floor(i / EACH)].c, true) : loose;
-      g.beginPath();
-      for (let j = 0; j <= steps; j++) { const u = last * j / steps; g[j ? 'lineTo' : 'moveTo'](...at(u, place(i, u, clock))); }
-      g.stroke();
-    }
-    g.strokeStyle = 'rgb(255 255 255/.34)'; g.lineWidth = 1;
-    for (const u of [AI, CRAFT]) { g.beginPath(); g.moveTo(...at(u, .13)); g.lineTo(...at(u, .87)); g.stroke(); }
-    // one point of light travels along each strand
-    works.forEach((w, n) => {
-      const f = (clock * .07 + n * .27) % 1, u = AI + (END - AI) * f, [x, y] = at(u, place(n * EACH + 5, u, clock));
-      g.globalAlpha = Math.sin(f * Math.PI); g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, 2.4, 0, 7); g.fill(); g.globalAlpha = 1;
-    });
-  };
+  const threads = [
+    { c: '#138bbf', n: 'Website', i: 'narvar-top', wob: [.10, .92, .06, .70, .30] },
+    { c: '#f4623a', n: 'Campaign', i: 'e-square', wob: [.80, .02, .74, .16, .88] },
+    { c: '#1f7a52', n: 'Event identity', i: 'p-sunset', p: 1, wob: [.36, .62, .98, .26, .06] },
+    { c: '#e2ac12', n: 'Editorial', i: 'i-page1', wob: [.98, .34, .28, .94, .56] }];
+  let was = 0;
   const loom = () => {
-    const w = box.clientWidth; if (!w) return;
-    v = w < 760; box.classList.toggle('v', v); W = w; H = box.clientHeight;
-    END = v ? .82 : Math.min(.77, 1 - 284 / W); CRAFT = v ? .6 : END * .76; AI = v ? .4 : END * .52;
-    const r = Math.min(2, devicePixelRatio || 1); cv.width = W * r; cv.height = H * r;
-    box.querySelectorAll('span').forEach((el, i) => put(el, i ? CRAFT : AI, v ? .02 : .07));
-    box.querySelectorAll('.out').forEach((el, i) => { put(el, v ? END + .02 : END + 16 / W, exit(i)); el.lastChild.textContent = v && works[i].short || works[i].n; });
-    weave();
+    const w = box.clientWidth; if (!w || w === was) return; was = w;
+    const v = w < 720, L = v ? 640 : w - 270, C = v ? w : 400, H = v ? 740 : 400;
+    const pt = (u, k) => v ? [k * C, u * L] : [u * L, k * C];
+    const lane = i => .125 + i * .25;
+    const path = t => {
+      const i = threads.indexOf(t), us = [0, .09, .19, .28, .37], ks = t.wob;
+      const p = us.map((u, n) => pt(u, .04 + ks[n] * .92));
+      const mid = .36 + i * .093; // threads gather for the two frames
+      p.push(pt(.5, mid), pt(.6, mid), pt(.7, mid), pt(.88, lane(i)), pt(1, lane(i)));
+      let d = `M${p[0]}`;
+      for (let n = 0; n < p.length - 1; n++) {
+        const a = p[n - 1] || p[n], b = p[n], c = p[n + 1], e = p[n + 2] || c, s = n < 4 ? 4.2 : 6;
+        d += `C${b[0] + (c[0] - a[0]) / s},${b[1] + (c[1] - a[1]) / s} ${c[0] - (e[0] - b[0]) / s},${c[1] - (e[1] - b[1]) / s} ${c}`;
+      }
+      return d;
+    };
+    const frame = (u, label, fill) => {
+      const [cx, cy] = pt(u, .5), a = v ? 250 : 74, b = v ? 58 : 230;
+      return `<rect x="${cx - a / 2}" y="${cy - b / 2}" width="${a}" height="${b}" rx="${29}" fill="${fill}"/>
+        <text x="${v ? cx - a / 2 - 10 : cx}" y="${v ? cy + 7 : cy - b / 2 - 16}" text-anchor="${v ? 'end' : 'middle'}" font-size="${v ? 17 : 21}" font-weight="700" fill="#17181c">${label}</text>`;
+    };
+    const ds = threads.map(path);
+    box.className = v ? 'v' : '';
+    box.innerHTML = `<svg viewBox="0 0 ${w} ${H}" height="${H}" aria-hidden="true">
+      ${frame(.5, 'AI', '#cfe4ff')}${frame(.7, 'Craft', '#ffc2bb')}
+      ${ds.map((d, i) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="11"/><path d="${d}" fill="none" stroke="${threads[i].c}" stroke-width="5" stroke-linecap="round"/>`).join('')}
+      ${ds.map((d, i) => [0, 1].map(k => `<circle class="bead" r="8" fill="#fff" stroke="${threads[i].c}" stroke-width="5" style="offset-path:path('${d}');--s:${9 + i}s;--d:-${k * 4.6 + i * 1.3}s"/>`).join('')).join('')}
+      </svg>` + threads.map((t, i) => { const [a, b] = pt(1, lane(i)); return `<div class="out" style="left:${v ? a : a + 14}px;top:${v ? b + 12 : b}px"><img class="${t.p ? 'p' : ''}" src="images/home/${t.i}.webp" alt=""><span>${t.n}</span></div>`; }).join('');
   };
   loom(); new ResizeObserver(loom).observe(box);
-  if (!calm) new IntersectionObserver(([e]) => {
-    const was = seenLoom; seenLoom = e.isIntersecting;
-    if (seenLoom && !was) { lastLoom = performance.now(); requestAnimationFrame(function run(n) {
-      if (!seenLoom) return;
-      if (!still) { clock += Math.min(.05, (n - lastLoom) / 1000); weave(); }
-      lastLoom = n; requestAnimationFrame(run);
-    }); }
-  }).observe(box);
 
   const copy = document.getElementById('copy');
   copy.onclick = async () => {
