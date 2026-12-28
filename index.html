@@ -80,6 +80,11 @@
     .say p{font-size:clamp(26px,3.7vw,43px);line-height:1.24;font-weight:500;letter-spacing:-.022em;text-wrap:pretty}
     .say p+p{margin-top:.8em;font-size:18px;line-height:1.55;letter-spacing:0;font-weight:400;color:var(--mid);max-width:62ch}
 
+    .jobs{list-style:none;margin:48px 0 0;padding:0;border-bottom:1px solid var(--line)}
+    .jobs li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 120px;gap:4px 24px;align-items:baseline;padding:15px 0;border-top:1px solid var(--line)}
+    .jobs b{font-size:20px;font-weight:700}.jobs span{color:var(--mid)}.jobs span:last-child{text-align:right}
+    @media(max-width:760px){.jobs li{grid-template-columns:minmax(0,1fr) auto}.jobs span:nth-child(2){grid-row:2;grid-column:1/-1}}
+
     /* work */
     .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 28px;align-items:start;padding-bottom:44px}
     .grid>a{text-decoration:none;display:block}
@@ -242,6 +247,14 @@
   <section class="say wrap" id="about">
     <p>I lead brand, campaign and digital design for technology companies, from the first idea to the last detail.</p>
     <p>10+ years in, I lead design on the global marketing team at Ascendion, using AI to explore wider and judgement to choose well. Previously Microsoft, Thoughtworks, Narvar and Cloudcherry (later acquired by Cisco), with freelance work for Insider, Sensecloud and SemiCab.</p>
+    <ul class="jobs" aria-label="Where I’ve worked">
+      <li><b>Ascendion</b><span>Manager, Brand and Visual Design</span><span>2026 to now</span></li>
+      <li><b>Narvar</b><span>Brand Designer</span><span>2024 to 2025</span></li>
+      <li><b>Microsoft</b><span>Senior Visual Designer, contract</span><span>2023 to 2024</span></li>
+      <li><b>Thoughtworks</b><span>Design Specialist, Global Corporate Marketing</span><span>2019 to 2023</span></li>
+      <li><b>KRDS</b><span>Visual Designer</span><span>2018</span></li>
+      <li><b>Cloudcherry</b><span>Marketing Designer</span><span>2014 to 2018</span></li>
+    </ul>
   </section>
 
   <section class="wrap" id="work" aria-label="Work">

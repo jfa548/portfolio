@@ -79,7 +79,17 @@
       .jr{gap:10px}.pair .jr img{border-radius:7px}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
-  </style>
+  
+/* thirty-second version and closing thought */
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 36px;margin-top:36px;padding:0}
+.quick div{border-top:3px solid var(--brand);padding-top:14px}
+.quick dt{color:var(--mid);font-size:15px}
+.quick dd{margin:4px 0 0;font-size:20px;line-height:1.35;font-weight:600;letter-spacing:-.01em;text-wrap:pretty}
+.thought{padding-top:clamp(88px,11vw,144px)}
+.thought p{max-width:20ch;margin:8px 0 0;font-size:clamp(32px,5.4vw,64px);line-height:1.06;font-weight:700;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+.thought span{font-size:17px;color:var(--mid)}
+@media(max-width:760px){.quick{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the work</a>
@@ -92,7 +102,7 @@
     <a class="mail" href="mailto:johnfrancisa548@gmail.com">Email me</a>
   </nav>
 </header>
-<main id="main">
+<main id="main" style="--brand:#003d4f">
   <div class="wrap top">
     <h1>Thoughtworks</h1>
     <p class="sub">Four years of campaign design, and a rebrand I helped shape in the middle.</p>
@@ -103,7 +113,8 @@
     </dl>
     <div class="jr "><img style="--a:1.774" src="../images/work/thoughtworks/23.webp" width="1400" height="789" alt="Social card on Data Mesh in financial services, with a grid of geometric tiles" /><img style="--a:1.774" src="../images/work/thoughtworks/20.webp" width="1400" height="789" alt="Social card: Deliver digital value at scale, with a tree of coloured circles" /></div>
     <div class="jr "><img style="--a:1.774" src="../images/work/thoughtworks/37.webp" width="1400" height="789" alt="YConf Europe event ad with a three-way line pattern" /><img style="--a:1.774" src="../images/work/thoughtworks/25.webp" width="1400" height="789" alt="Ebook ad with rows of dots flowing into lines" /></div>
-  </div>
+  <dl class="quick"><div><dt>The problem</dt><dd>The briefs stayed the same while the brand changed halfway through.</dd></div><div><dt>The call I made</dt><dd>Give each idea its own pattern or drawing, so pieces look related without looking alike.</dd></div><div><dt>What I delivered</dt><dd>Patterns, guidelines and templates, rolled out across the UK and Australia.</dd></div></dl>
+</div>
 
   <section class="wrap">
     <h2>Same job, two brands</h2>
@@ -142,7 +153,8 @@
     <div class="jr "><img style="--a:1.911" src="../images/work/thoughtworks/21.webp" width="1200" height="628" loading="lazy" alt="Social card for Beyond Agile, with a triangle pattern" /><img style="--a:1.774" src="../images/work/thoughtworks/22.webp" width="1400" height="789" loading="lazy" alt="Social card for a guide to building the future-ready insurer" /><img style="--a:1.913" src="../images/work/thoughtworks/19.webp" width="1400" height="732" loading="lazy" alt="Social card about Airflow's scheduling mechanism, with a drawing of branching circuit lines" /></div>
   </section>
 
-  <div class="bye" id="contact">
+  <div class="wrap thought"><span>What I took from it</span><p>A brand proves itself in the small jobs, like a hiring ad.</p></div>
+<div class="bye" id="contact">
     <h2>Got something to untangle?</h2>
     <p>johnfrancisa548@gmail.com</p>
     <div class="acts"><a class="btn" href="mailto:johnfrancisa548@gmail.com">Email me</a><a class="btn" href="/work/narvar.html">Next: Narvar</a></div>

@@ -93,3 +93,13 @@ section>p.note,.wrap>p.note{margin-top:28px}
 @media(prefers-reduced-motion:reduce){.drift img{animation:none;transform:translateY(var(--from))}}
 section>p+.jr{margin-top:32px}
 .poster.wide .sheet{width:min(780px,100%)}
+
+/* thirty-second version and closing thought */
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 36px;margin-top:36px;padding:0}
+.quick div{border-top:3px solid var(--brand);padding-top:14px}
+.quick dt{color:var(--mid);font-size:15px}
+.quick dd{margin:4px 0 0;font-size:20px;line-height:1.35;font-weight:600;letter-spacing:-.01em;text-wrap:pretty}
+.thought{padding-top:clamp(88px,11vw,144px)}
+.thought p{max-width:20ch;margin:8px 0 0;font-size:clamp(32px,5.4vw,64px);line-height:1.06;font-weight:700;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+.thought span{font-size:17px;color:var(--mid)}
+@media(max-width:760px){.quick{grid-template-columns:minmax(0,1fr)}}
