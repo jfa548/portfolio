@@ -70,6 +70,8 @@
     .set .card img{width:100%}
     .set img{-webkit-user-drag:none}
     .card{border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px rgb(23 24 28/.08)}
+    .mark{aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(115deg,#00177f,#0570e4)}
+    .set .mark img{width:58%}
     .tag{width:auto!important;padding:6px 14px;border-radius:99px;font-size:15px;font-weight:600;line-height:1.3;white-space:nowrap;background:var(--c);color:var(--ink)}
     .hold{position:absolute;right:max(20px,50vw - 540px);bottom:4px;font-size:14px;min-height:44px;padding:0 18px;z-index:2}
 
@@ -81,8 +83,11 @@
     /* work */
     .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 28px;padding-bottom:132px}
     .grid>a{text-decoration:none;display:block}
-    .grid>a:nth-child(even){transform:translateY(88px)}
+    .grid>a:nth-child(odd):not(.wide){transform:translateY(88px)}
+    .grid>.wide{grid-column:1/-1}
+    .wide .cover{aspect-ratio:2.1}
     .cover{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--b)}
+    .cover::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(23 24 28/.1);z-index:3}
     .cap{margin-top:14px;font-size:17px;line-height:1.4}
     .cap b{font-weight:700}
     .cap span{display:block;color:var(--mid)}
@@ -94,10 +99,16 @@
     .gt img{position:absolute;left:var(--x);top:var(--y);width:var(--w);--t:rotate(var(--r));transform:var(--t);animation:gt 9s var(--d) cubic-bezier(.3,1.5,.5,1) infinite both}
     @keyframes gt{0%{opacity:0;transform:translateY(-46%) var(--t) scale(1.25)}6%,86%{opacity:1;transform:var(--t)}92%,100%{opacity:0;transform:translateY(20%) var(--t)}}
 
-    .cf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:cf 14s var(--d) infinite both}
-    @keyframes cf{0%{transform:translateY(101%);z-index:2}4%,25%{transform:none;z-index:2}29%{transform:none;z-index:1}30%,100%{transform:translateY(101%);z-index:0}}
+    .cf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:cf 12s var(--d) infinite both}
+    @keyframes cf{0%{transform:translateY(101%);z-index:2}5%,33%{transform:none;z-index:2}38.5%{transform:none;z-index:1}39%,100%{transform:translateY(101%);z-index:0}}
     .cf img:first-child{animation-name:cf0}
-    @keyframes cf0{0%,25%{transform:none;z-index:2}29%{transform:none;z-index:1}30%,96%{transform:translateY(101%);z-index:0}96.1%{z-index:2;transform:translateY(101%)}100%{transform:none;z-index:2}}
+    @keyframes cf0{0%,33%{transform:none;z-index:2}38.5%{transform:none;z-index:1}39%,94%{transform:translateY(101%);z-index:0}94.1%{z-index:2;transform:translateY(101%)}100%{transform:none;z-index:2}}
+
+    .lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2.5%}
+    .lock img{width:46%}.lock .burst{width:12%;animation:spin 14s linear infinite}
+    @keyframes spin{to{transform:rotate(1turn)}}
+    .sn .site{position:absolute;left:10%;top:12%;width:80%;border-radius:8px 8px 0 0;box-shadow:0 8px 32px rgb(0 10 70/.4);animation:site 12s cubic-bezier(.2,.9,.3,1) infinite both}
+    @keyframes site{0%,34%{transform:translateY(115%)}44%,86%{transform:none}95%,100%{transform:translateY(115%)}}
 
     .in .bgd{width:100%;height:100%;object-fit:cover}
     .in .pg{position:absolute;bottom:-14%;left:var(--x);width:27%;border-radius:4px;box-shadow:0 6px 24px rgb(23 24 28/.18);animation:pg 11s var(--d) cubic-bezier(.2,.9,.3,1) infinite both}
@@ -148,7 +159,8 @@
       .strip,.set{height:470px}.set{width:2020px}
       .set>*{left:calc(var(--x)*.79);top:calc(var(--y)*.78);width:calc(var(--w)*.79)}
       .grid{grid-template-columns:minmax(0,1fr);gap:40px;padding-bottom:20px}
-      .grid>a:nth-child(even){transform:none}
+      .grid>a:nth-child(odd):not(.wide){transform:none}
+      .wide .cover{aspect-ratio:16/9}
       .rest a{grid-template-columns:84px minmax(0,1fr);gap:2px 16px}.rest img{width:84px;grid-row:span 2}.rest b{align-self:end}.rest span{align-self:start}
       .steps{grid-template-columns:minmax(0,1fr);gap:22px}
       .row img:nth-child(n+5){display:none}
@@ -156,7 +168,7 @@
     @media(prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
       .cover img,.bead{animation:none!important}
-      .cf img:not(:first-child){display:none}
+      .cf img:not(:first-child),.sn .site{display:none}
       .strip{overflow-x:auto}.hold{display:none}
       .row img,.btn{transition:none}
     }
@@ -187,7 +199,7 @@
       <div class="set">
         <img src="images/home/me-stamp.webp" width="688" height="843" style="--x:60px;--y:40px;--w:330px;--r:-5deg" alt="John Francis smiling, in a cap and T-shirt, drawn as a postage stamp" />
         <img src="images/home/p-boat.webp" width="248" height="287" style="--x:360px;--y:372px;--w:172px;--r:8deg" alt="Sailboat stamp patch for San Diego" />
-        <div class="card" style="--x:440px;--y:92px;--w:270px;--r:4deg"><img src="images/home/c-excel.webp" width="700" height="700" alt="Coefficient ad: Excel" /></div>
+        <div class="card" style="--x:440px;--y:92px;--w:270px;--r:4deg"><img src="images/home/e-square.webp" width="700" height="700" alt="Epsilon TeXpedition hackathon ad with a philosopher in pixel sunglasses" /></div>
         <span class="tag" style="--x:590px;--y:338px;--c:var(--yellow)">Campaigns</span>
         <img src="images/home/p-script.webp" width="374" height="232" style="--x:590px;--y:398px;--w:270px;--r:-4deg" alt="San Diego script patch with palm trees" />
         <div class="card" style="--x:760px;--y:60px;--w:440px;--r:-3deg"><img src="images/home/narvar-top.webp" width="900" height="562" alt="Narvar homepage hero" /></div>
@@ -199,11 +211,12 @@
         <img src="images/home/p-lighthouse.webp" width="248" height="302" style="--x:1520px;--y:64px;--w:188px;--r:-7deg" alt="Lighthouse stamp patch" />
         <img src="images/home/p-diamond.webp" width="376" height="227" style="--x:1500px;--y:384px;--w:290px;--r:-5deg" alt="Retro San Diego badge" />
         <span class="tag" style="--x:1690px;--y:330px;--c:#c9ecd8">Event identity</span>
-        <div class="card" style="--x:1770px;--y:46px;--w:270px;--r:3deg"><img src="images/home/c-dash.webp" width="700" height="700" alt="Coefficient ad: describe the dashboard, get the dashboard" /></div>
+        <div class="card" style="--x:1770px;--y:46px;--w:270px;--r:3deg"><img src="images/home/s-square.webp" width="348" height="348" alt="SenseAI social post: Meet your procurement co-pilot" /></div>
         <div class="card" style="--x:1850px;--y:352px;--w:178px;--r:-6deg"><img src="images/home/i-page1.webp" width="504" height="648" alt="Page from the Insider beauty growth guide" /></div>
         <img src="images/home/p-sunset.webp" width="248" height="256" style="--x:2090px;--y:82px;--w:196px;--r:6deg" alt="Sunset stamp patch" />
         <span class="tag" style="--x:2000px;--y:330px;--c:#ffd9c7">Editorial</span>
-        <div class="card" style="--x:2100px;--y:372px;--w:212px;--r:4deg"><img src="images/home/c-gap.webp" width="700" height="700" alt="Coefficient ad: Close the Gap" /></div>
+        <div class="card mark" style="--x:2100px;--y:372px;--w:212px;--r:4deg"><img src="images/home/s-burst.webp" width="259" height="260" alt="SenseAI burst logo mark" /></div>
+        <span class="tag" style="--x:2215px;--y:345px;--c:#cfe4ff">Logos</span>
         <img src="images/home/p-narvar.webp" width="250" height="252" style="--x:2330px;--y:150px;--w:178px;--r:-6deg" alt="Round Narvar patch with sun and waves" />
         <img src="images/home/p-buoy.webp" width="248" height="204" style="--x:2350px;--y:392px;--w:184px;--r:7deg" alt="Lifebuoy stamp patch" />
       </div>
@@ -213,12 +226,12 @@
 
   <section class="say wrap" id="about">
     <p>I’m a designer in Bengaluru with 10+ years in brand and digital. I take tech companies from a rough brief to a finished identity, website or campaign, with AI in the workflow from the first sketch.</p>
-    <p>I lead design on the global marketing team at Ascendion. Before that I designed for Narvar, Microsoft, Thoughtworks, Cisco, Insider and Coefficient.</p>
+    <p>I lead design on the global marketing team at Ascendion. Before that I designed for Narvar, Microsoft, Thoughtworks, Cisco and Insider.</p>
   </section>
 
   <section class="wrap" id="work" aria-label="Work">
     <div class="grid">
-      <a href="work/narvar.html">
+      <a class="wide" href="work/narvar.html">
         <div class="cover nv" style="--b:#070b2e"><img src="images/home/narvar-page.webp" width="1000" height="5186" alt="" /></div>
         <p class="cap"><b>Narvar</b>, a homepage for a post-purchase platform<span>Web design, visual system</span></p>
       </a>
@@ -234,14 +247,12 @@
         </div>
         <p class="cap"><b>Gathers for Narvar</b>, a build-your-own patch bar<span>Event identity, merchandise, signage</span></p>
       </a>
-      <a href="work/coefficient.html">
-        <div class="cover cf" style="--b:#0c0d12">
-          <img src="images/home/cw-excel.webp" style="--d:0s" alt="" />
-          <img src="images/home/cw-dash.webp" style="--d:3.5s;object-fit:contain;background:#fff" alt="" />
-          <img src="images/home/cw-gap.webp" style="--d:7s" alt="" />
-          <img src="images/home/cw-revops.webp" style="--d:10.5s" alt="" />
+      <a href="work/sensecloud.html">
+        <div class="cover sn" style="--b:linear-gradient(115deg,#00177f,#0570e4)">
+          <div class="lock"><img src="images/home/s-word.webp" width="311" height="74" alt="" /><img class="burst" src="images/home/s-burst.webp" width="259" height="260" alt="" /></div>
+          <img class="site" src="images/home/s-site.webp" width="1000" height="674" alt="" />
         </div>
-        <p class="cap"><b>Coefficient</b>, four ad ideas for live spreadsheets<span>Paid social, campaign concepts</span></p>
+        <p class="cap"><b>Sensecloud</b>, a friendly brand for an AI procurement agent<span>Logo, brand system, web</span></p>
       </a>
       <a href="work/insider.html">
         <div class="cover in" style="--b:#f5f19c">
@@ -251,14 +262,20 @@
         </div>
         <p class="cap"><b>Insider</b>, a beauty growth guide and an event brand<span>Editorial, event identity, display ads</span></p>
       </a>
+      <a href="work/epsilon.html">
+        <div class="cover cf" style="--b:#1a2990">
+          <img src="images/home/e-hero.webp" style="--d:0s" alt="" />
+          <img src="images/home/e-about.webp" style="--d:4s;object-fit:contain;background:#fff" alt="" />
+          <img src="images/home/e-why.webp" style="--d:8s;object-fit:contain;background:#1a2990" alt="" />
+        </div>
+        <p class="cap"><b>Epsilon</b>, a campus hackathon inside strict brand rules<span>Campaign, landing page, email, self-initiated</span></p>
+      </a>
     </div>
     <details class="more">
-      <summary class="btn">See the other five projects</summary>
+      <summary class="btn">See the other three projects</summary>
       <ul class="rest">
         <li><a href="work/semicab.html"><img loading="lazy" src="images/semicab.jpg" alt="" /><b>SemiCab</b><span>Logistics brand and narrative</span></a></li>
-        <li><a href="work/sensecloud.html"><img loading="lazy" src="images/sensecloud.jpg" alt="" /><b>Sensecloud</b><span>SaaS brand and digital</span></a></li>
         <li><a href="work/bcc26.html"><img loading="lazy" src="images/bcc26.jpg" alt="" /><b>BCC’26</b><span>Festival campaign, self-initiated</span></a></li>
-        <li><a href="work/epsilon.html"><img loading="lazy" src="images/epsilon.jpg" alt="" /><b>Epsilon</b><span>AdTech campaign, self-initiated</span></a></li>
         <li><a href="work/nile.html"><img loading="lazy" src="images/nile.jpg" alt="" /><b>Nile Secure</b><span>Network security campaign, self-initiated</span></a></li>
       </ul>
     </details>
@@ -266,7 +283,7 @@
 
   <section class="how wrap" id="how">
     <h2>Tangled brief in, finished work out</h2>
-    <div id="loom" role="img" aria-label="Four tangled threads enter on one side, pass through AI and then craft, and come out straight as a website, ads, event identity and editorial."></div>
+    <div id="loom" role="img" aria-label="Four tangled threads enter on one side, pass through AI and then craft, and come out straight as a website, campaign, event identity and editorial."></div>
     <div class="steps">
       <div><b>Brief</b><p>I untangle it first: who it’s for, what has to change, and what can be left out.</p></div>
       <div><b>AI + craft</b><p>AI opens up many directions fast. I choose, redraw and refine by hand until one is right.</p></div>
@@ -325,7 +342,7 @@
   const box = document.getElementById('loom');
   const threads = [
     { c: '#138bbf', n: 'Website', i: 'narvar-top', wob: [.10, .92, .06, .70, .30] },
-    { c: '#f4623a', n: 'Ads', i: 'c-dash', wob: [.80, .02, .74, .16, .88] },
+    { c: '#f4623a', n: 'Campaign', i: 'e-square', wob: [.80, .02, .74, .16, .88] },
     { c: '#1f7a52', n: 'Event identity', i: 'p-sunset', p: 1, wob: [.36, .62, .98, .26, .06] },
     { c: '#e2ac12', n: 'Editorial', i: 'i-page1', wob: [.98, .34, .28, .94, .56] }];
   let was = 0;
