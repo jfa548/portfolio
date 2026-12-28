@@ -96,8 +96,9 @@
     .nv img{position:absolute;left:9%;top:9%;width:82%;max-width:none;border-radius:8px 8px 0 0;animation:nv 26s ease-in-out infinite alternate}
     @keyframes nv{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(-86%)}}
 
-    .gt img{position:absolute;left:var(--x);top:var(--y);width:var(--w);--t:rotate(var(--r));transform:var(--t);animation:gt 9s var(--d) cubic-bezier(.3,1.5,.5,1) infinite both}
-    @keyframes gt{0%{opacity:0;transform:translateY(-46%) var(--t) scale(1.25)}6%,86%{opacity:1;transform:var(--t)}92%,100%{opacity:0;transform:translateY(20%) var(--t)}}
+    .nl .swipe{position:absolute;top:12%;left:-17.5%;width:100%;height:76%;display:flex;gap:3%;animation:nl 13s cubic-bezier(.6,0,.2,1) infinite both}
+    .nl img{flex:0 0 43%;width:43%;height:100%;object-fit:cover;border-radius:8px;box-shadow:0 0 0 1px rgb(255 255 255/.14)}
+    @keyframes nl{0%,26%{transform:none}33%,59%{transform:translateX(-46%)}66%,92%{transform:translateX(-92%)}100%{transform:translateX(-138%)}}
 
     .cf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:cf 12s var(--d) infinite both}
     @keyframes cf{0%{transform:translateY(101%);z-index:2}5%,33%{transform:none;z-index:2}38.5%{transform:none;z-index:1}39%,100%{transform:translateY(101%);z-index:0}}
@@ -153,7 +154,7 @@
     footer a{display:inline-block;padding:4px 0;margin-left:20px}
     footer a:first-child{margin-left:0}
 
-    .still .cover img,.still .bead{animation-play-state:paused}
+    .still .cover img,.still .swipe,.still .bead{animation-play-state:paused}
     @media(max-width:760px){
       .bar nav a:not(.mail):not(.keep){display:none}
       .strip,.set{height:470px}.set{width:2020px}
@@ -167,7 +168,7 @@
     }
     @media(prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
-      .cover img,.bead{animation:none!important}
+      .cover img,.swipe,.bead{animation:none!important}
       .cf img:not(:first-child),.sn .site{display:none}
       .strip{overflow-x:auto}.hold{display:none}
       .row img,.btn{transition:none}
@@ -217,7 +218,7 @@
         <span class="tag" style="--x:2000px;--y:330px;--c:#ffd9c7">Editorial</span>
         <div class="card mark" style="--x:2100px;--y:372px;--w:212px;--r:4deg"><img src="images/home/s-burst.webp" width="259" height="260" alt="SenseAI burst logo mark" /></div>
         <span class="tag" style="--x:2215px;--y:345px;--c:#cfe4ff">Logos</span>
-        <img src="images/home/p-narvar.webp" width="250" height="252" style="--x:2330px;--y:150px;--w:178px;--r:-6deg" alt="Round Narvar patch with sun and waves" />
+        <div class="card" style="--x:2318px;--y:96px;--w:236px;--r:-5deg"><img src="images/home/n-2.webp" width="720" height="720" alt="Nile Secure social ad: Imagine a network that runs itself" /></div>
         <img src="images/home/p-buoy.webp" width="248" height="204" style="--x:2350px;--y:392px;--w:184px;--r:7deg" alt="Lifebuoy stamp patch" />
       </div>
     </div>
@@ -235,17 +236,9 @@
         <div class="cover nv" style="--b:#070b2e"><img src="images/home/narvar-page.webp" width="1000" height="5186" alt="" /></div>
         <p class="cap"><b>Narvar</b>, a homepage for a post-purchase platform<span>Web design, visual system</span></p>
       </a>
-      <a href="work/gathers.html">
-        <div class="cover gt" style="--b:var(--sky)">
-          <img src="images/home/p-lighthouse.webp" style="--x:7%;--y:9%;--w:19%;--r:-6deg;--d:0s" alt="" />
-          <img src="images/home/p-sun.webp" style="--x:30%;--y:11%;--w:18%;--r:5deg;--d:.25s" alt="" />
-          <img src="images/home/p-sunset.webp" style="--x:53%;--y:8%;--w:18%;--r:-4deg;--d:.5s" alt="" />
-          <img src="images/home/p-boat.webp" style="--x:75%;--y:10%;--w:18%;--r:6deg;--d:.75s" alt="" />
-          <img src="images/home/p-buoy.webp" style="--x:8%;--y:60%;--w:20%;--r:5deg;--d:1s" alt="" />
-          <img src="images/home/p-diamond.webp" style="--x:32%;--y:60%;--w:30%;--r:-3deg;--d:1.25s" alt="" />
-          <img src="images/home/p-script.webp" style="--x:66%;--y:57%;--w:29%;--r:3deg;--d:1.5s" alt="" />
-        </div>
-        <p class="cap"><b>Gathers for Narvar</b>, a build-your-own patch bar<span>Event identity, merchandise, signage</span></p>
+      <a href="work/nile.html">
+        <div class="cover nl" style="--b:#0b1238"><div class="swipe"><img src="images/home/n-3.webp" width="720" height="720" alt="" /><img src="images/home/n-1.webp" width="720" height="720" alt="" /><img src="images/home/n-2.webp" width="720" height="720" alt="" /><img src="images/home/n-3.webp" width="720" height="720" alt="" /><img src="images/home/n-1.webp" width="720" height="720" alt="" /><img src="images/home/n-2.webp" width="720" height="720" alt="" /></div></div>
+        <p class="cap"><b>Nile Secure</b>, a whitepaper campaign for an AI-powered network<span>Landing page, LinkedIn carousel, display ads, self-initiated</span></p>
       </a>
       <a href="work/sensecloud.html">
         <div class="cover sn" style="--b:linear-gradient(115deg,#00177f,#0570e4)">
@@ -276,7 +269,7 @@
       <ul class="rest">
         <li><a href="work/semicab.html"><img loading="lazy" src="images/semicab.jpg" alt="" /><b>SemiCab</b><span>Logistics brand and narrative</span></a></li>
         <li><a href="work/bcc26.html"><img loading="lazy" src="images/bcc26.jpg" alt="" /><b>BCC’26</b><span>Festival campaign, self-initiated</span></a></li>
-        <li><a href="work/nile.html"><img loading="lazy" src="images/nile.jpg" alt="" /><b>Nile Secure</b><span>Network security campaign, self-initiated</span></a></li>
+        <li><a href="work/gathers.html"><img loading="lazy" src="images/gathers.jpg" alt="" /><b>Gathers for Narvar</b><span>Event identity and patch bar</span></a></li>
       </ul>
     </details>
   </section>
