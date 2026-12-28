@@ -124,6 +124,14 @@
     .more{text-align:center;padding-top:20px}
     details>summary{list-style:none;width:max-content;margin-inline:auto}
     summary::-webkit-details-marker{display:none}
+    .btn.warp{position:relative;isolation:isolate;overflow:hidden;min-height:84px;padding:0 48px;gap:14px;border:0;background:#04060f;color:#fff;font-size:clamp(18px,2.2vw,23px);font-weight:700;box-shadow:0 0 0 2px #4ea2ff,0 0 0 7px rgb(78 162 255/.2),0 14px 44px rgb(30 100 255/.4);transition:box-shadow .3s,transform .2s}
+    .btn.warp:hover,.btn.warp.jump{background:#04060f;box-shadow:0 0 0 2px #9fd0ff,0 0 0 10px rgb(78 162 255/.28),0 16px 64px rgb(30 100 255/.6)}
+    .warp canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+    .warp::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(closest-side,rgb(4 6 15/.72),rgb(4 6 15/.45) 70%,transparent)}
+    .warp svg{width:20px;height:20px;flex:none;transition:transform .3s}
+    details[open] .warp svg{transform:rotate(180deg)}
+    .fly .rest{transform-origin:50% 0;animation:crawl 1.5s cubic-bezier(.16,.8,.3,1) both}
+    @keyframes crawl{0%{opacity:0;transform:translateY(150px) perspective(520px) rotateX(58deg)}30%{opacity:1}100%{opacity:1;transform:translateY(0) perspective(520px) rotateX(0)}}
     .rest{list-style:none;margin:32px 0 0;padding:0;text-align:left;border-top:1px solid var(--line)}
     .rest a{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
     .rest img{width:104px;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
@@ -177,7 +185,7 @@
       .cover img,.tw i::after,.swipe,.bead{animation:none!important}
       .cf img:not(:first-child),.sn .site{display:none}
       .strip{overflow-x:auto}.hold{display:none}
-      .row img,.btn{transition:none}
+      .row img,.btn,.warp svg{transition:none}.fly .rest{animation:none}
     }
   </style>
 </head>
@@ -275,7 +283,7 @@
       </a>
     </div>
     <details class="more">
-      <summary class="btn">See the other three projects</summary>
+      <summary class="btn warp" id="warp"><canvas aria-hidden="true"></canvas><span>See the other three projects</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5l6 6 6-6"/></svg></summary>
       <ul class="rest">
         <li><a href="work/semicab.html"><img loading="lazy" src="images/semicab.jpg" alt="" /><b>SemiCab</b><span>Logistics brand and narrative</span></a></li>
         <li><a href="work/bcc26.html"><img loading="lazy" src="images/bcc26.jpg" alt="" /><b>BCC’26</b><span>Festival campaign, self-initiated</span></a></li>
@@ -387,6 +395,48 @@
     catch { copy.textContent = 'Select the address above'; }
     setTimeout(() => copy.textContent = 'Copy address', 1800);
   };
+
+  // projects button: stars drift, speed up on hover and jump to light speed on click
+  const warp = document.getElementById('warp'), rest = warp.parentElement, sky = warp.querySelector('canvas'), pen = sky.getContext('2d');
+  const stars = Array.from({ length: 150 }, () => ({ a: Math.random() * 6.283, d: Math.random(), c: Math.random() < .3 ? '#8cc4ff' : '#fff' }));
+  let pace = .12, want = .12, near = false, then = 0, jumping = false;
+  const paint = dt => {
+    const r = devicePixelRatio || 1, w = warp.clientWidth, h = warp.clientHeight;
+    if (sky.width !== Math.round(w * r)) { sky.width = Math.round(w * r); sky.height = Math.round(h * r); }
+    pen.setTransform(r, 0, 0, r, w * r / 2, h * r / 2);
+    pen.clearRect(-w / 2, -h / 2, w, h);
+    pen.lineCap = 'round';
+    for (const p of stars) {
+      p.d += dt * pace * (.25 + p.d);
+      if (p.d > 1) { p.d = Math.random() * .12; p.a = Math.random() * 6.283; }
+      const far = p.d * p.d * w * .62, tail = Math.max(0, far - pace * (6 + far * .22)), c = Math.cos(p.a), n = Math.sin(p.a) * .55;
+      pen.strokeStyle = p.c; pen.globalAlpha = Math.min(1, .25 + p.d * 1.3); pen.lineWidth = .8 + p.d * 1.5;
+      pen.beginPath(); pen.moveTo(c * tail, n * tail); pen.lineTo(c * far + .1, n * far); pen.stroke();
+    }
+    pen.globalAlpha = 1;
+  };
+  const fly = t => {
+    if (!near) return;
+    const dt = Math.min(.05, (t - then) / 1000); then = t;
+    pace += (want - pace) * Math.min(1, dt * 7);
+    if (!still) paint(dt);
+    requestAnimationFrame(fly);
+  };
+  paint(0);
+  if (!calm) {
+    new IntersectionObserver(([e]) => { const was = near; near = e.isIntersecting; if (near && !was) { then = performance.now(); requestAnimationFrame(fly); } }).observe(warp);
+    warp.onpointerenter = () => { if (!jumping) want = .7; };
+    warp.onpointerleave = () => { if (!jumping) want = .12; };
+  }
+  warp.onclick = e => {
+    if (jumping) return e.preventDefault();
+    if (calm || still || rest.open) { rest.classList.remove('fly'); return; }
+    e.preventDefault();
+    jumping = true; want = 4.5; warp.classList.add('jump');
+    setTimeout(() => { rest.classList.add('fly'); rest.open = true; }, 750);
+    setTimeout(() => { jumping = false; want = .12; warp.classList.remove('jump'); }, 1250);
+  };
+  rest.ontoggle = () => { warp.querySelector('span').textContent = rest.open ? 'Hide the other projects' : 'See the other three projects'; };
 }
 </script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
